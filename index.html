@@ -754,6 +754,17 @@
     .onboarding-step-img { font-size: 48px; margin-bottom: 16px; }
     .onboarding-title { font-size: 20px; font-weight: 700; color: #1e293b; margin-bottom: 10px; }
     .onboarding-text { font-size: 14px; color: #64748b; line-height: 1.6; margin-bottom: 24px; }
+    .onboarding-text a { color: #4f46e5; font-weight: 600; }
+    .onboarding-progress { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
+    .onboarding-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; transition: all 0.2s ease; }
+    .onboarding-dot.active { background: #4f46e5; transform: scale(1.3); }
+    .onboarding-step-label { font-size: 12px; color: #94a3b8; margin-bottom: 16px; }
+    .onboarding-btn-row { display: flex; gap: 8px; align-items: center; }
+    .onboarding-btn-row .btn { flex: 1; }
+    .onboarding-skip { background: none; border: none; color: #94a3b8; font-size: 14px; font-weight: 600; cursor: pointer; padding: 10px 8px; font-family: inherit; }
+    .onboarding-skip:hover { color: #475569; }
+    .tour-replay-btn { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; font-size: 11px; padding: 3px 10px; border-radius: 12px; margin-top: 6px; margin-left: 6px; cursor: pointer; font-family: inherit; }
+    .tour-replay-btn:hover { background: rgba(255,255,255,0.35); }
 
 @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
@@ -817,6 +828,7 @@
             <h1>👨‍ IMGs Interview Prep 👩‍</h1>
             <p>USA Residency &amp; Fellowship Coach</p>
             <div class="header-badge">✨ AI-Powered Feedback</div>
+            <button class="tour-replay-btn" onclick="startOnboarding()">❓ How It Works</button>
         </div>
 
         <div class="nav-tabs">
@@ -2734,12 +2746,14 @@ function loadApiKeyUI() {
 // ====== start onboarding fxn
 
 const onboardingSteps = [
-    { title: "Welcome, Doctor! 🩺", text: "This app helps you master US Residency/Fellowship interviews with AI-powered feedback.", icon: "👋" },
-    { title: "Voice Recognition 🎤", text: "Speak your answers naturally. We use advanced voice-to-text to capture your responses.", icon: "🎙️" },
-    { title: "Technical issues 🎤", text: "In case voice-to-text is not working, you can type your answers. Make sure your microphone is enabled.", icon: "🎙️" },
-    { title: "AI Feedback 📊", text: "Get scores on clarity, confidence, and content based on US residency standards.", icon: "✨" },
-    { title: "Track Progress 📈", text: "Review your practice history and watch your 'Readiness Score' grow over time. Print for future reference.", icon: "🚀" },
-    { title: "Your feedback 🎤", text: "Review the app. Call or email to give us your feedback.", icon: "📊" }
+    { title: "Welcome to IMG Interview Prep", text: "Practice US residency & fellowship interviews with a bank of 100+ questions and AI-powered feedback — all built from a program director's perspective.", icon: "👋" },
+    { title: "Pick a Question", text: "Browse the practice categories — Quick Practice, Specialty-Specific, Behavioral & STAR, Red Flag Questions, and Clinical Scenarios — and filter to drill exactly what you need.", icon: "📚" },
+    { title: "Answer Out Loud", text: "Record your answer by voice and watch it transcribed as you speak. If voice-to-text doesn't work, you can type your answer instead — and please allow microphone access when your browser asks.", icon: "🎙️" },
+    { title: "AI Feedback", text: "Get scored feedback on your clarity, confidence, and content. AI feedback uses your own Anthropic API key (add it in Settings) — everything else in the app works without one. No key? Practice with the free <a href=\"no_ai.html\">no-AI version</a> instead.", icon: "✨" },
+    { title: "PD Flashcards", text: "Flip through program-director insider Q&A cards. Mark each card as Known or Review and track your progress as you go.", icon: "🃏" },
+    { title: "Practice Scenarios", text: "Work through tough PD-style behavioral prompts using the STAR framework. Bookmark scenarios with a ★ and drill your starred list anytime.", icon: "🎭" },
+    { title: "Video Coach", text: "Open the companion <a href=\"video.html\">AI Behavioral Coach</a> page to practice in front of your camera — it coaches your body language, eye contact, and presence.", icon: "🎥" },
+    { title: "Track Your Progress", text: "Every answer is saved in your History with a Readiness Score, and you can print your history for review. You're all set — let's start practicing!", icon: "🚀" }
 ];
 
 let currentStep = 0;
@@ -2752,20 +2766,40 @@ function startOnboarding() {
 
 function renderStep() {
     const step = onboardingSteps[currentStep];
-    const isLast = currentStep === onboardingSteps.length - 1;
+    const total = onboardingSteps.length;
+    const isFirst = currentStep === 0;
+    const isLast = currentStep === total - 1;
+    const dots = onboardingSteps.map((_, i) =>
+        `<span class="onboarding-dot${i === currentStep ? ' active' : ''}"></span>`).join('');
+    let buttons;
+    if (isLast) {
+        buttons = `<button class="btn" onclick="closeOnboarding()">Start Practicing</button>`;
+    } else {
+        buttons = `
+            ${isFirst ? '' : '<button class="btn btn-secondary" onclick="prevStep()">Back</button>'}
+            <button class="onboarding-skip" onclick="closeOnboarding()">Skip</button>
+            <button class="btn" onclick="nextStep()">Next</button>`;
+    }
     document.getElementById('onboarding-content').innerHTML = `
         <div class="onboarding-step-img">${step.icon}</div>
         <div class="onboarding-title">${step.title}</div>
         <div class="onboarding-text">${step.text}</div>
-        <button class="btn" onclick="${isLast ? 'closeOnboarding()' : 'nextStep()'}">
-            ${isLast ? 'Get Started' : 'Next'}
-        </button>
+        <div class="onboarding-progress">${dots}</div>
+        <div class="onboarding-step-label">Step ${currentStep + 1} of ${total}</div>
+        <div class="onboarding-btn-row">${buttons}</div>
     `;
 }
 
 function nextStep() {
     currentStep++;
     renderStep();
+}
+
+function prevStep() {
+    if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+    }
 }
 
 function closeOnboarding() {
@@ -3058,5 +3092,10 @@ function toggleStarredView() {
 renderFlashcard();
 renderScenario();
 </script>
+
+<!-- ======== ONBOARDING MODAL ======== -->
+<div id="onboarding" class="onboarding-overlay">
+    <div class="onboarding-card" id="onboarding-content"></div>
+</div>
 </body>
 </html>
