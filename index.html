@@ -760,6 +760,55 @@
     /* =========== end onboarding modal ==========/
 
 
+
+        /* ===== Flashcards & Scenarios (merged from PD Insider Pro v02) ===== */
+        .flashcard-wrapper { perspective: 1000px; margin: 1rem auto; max-width: 500px; width: 100%; }
+        .flashcard {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #1e293b;
+            border: 2px solid #c7d2fe;
+            transition: all 0.3s ease;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .flashcard.flipped { border-color: #4f46e5; background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
+        .flashcard-progress { font-size: 0.8rem; text-align: center; margin-top: 0.6rem; font-weight: 600; color: #64748b; }
+        .flashcard-controls { display: flex; gap: 8px; margin-top: 12px; }
+        .flashcard-controls .btn { flex: 1; }
+        .scenario-box {
+            background: #eef2ff;
+            border-radius: 12px;
+            padding: 1.4rem 1.2rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-align: center;
+            color: #1e293b;
+            border-left: 4px solid #4f46e5;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 15px;
+        }
+        .scenario-bookmark-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #4f46e5;
+            font-size: 1.15rem;
+            line-height: 1;
+            padding: 2px 4px;
+        }
     </style>
 </head>
 <body >
@@ -809,6 +858,17 @@
                     <h3>🔬 Clinical Scenarios</h3>
                     <p>Work through patient cases and clinical decision-making questions</p>
                     <button class="btn" onclick="startSession('clinical')">Clinical Practice</button>
+                </div>
+                <div class="practice-card">
+                    <h3>🃏 PD Flashcards</h3>
+                    <p>Spaced-repetition flashcards with insider answers from program directors (from PD Insider Pro)</p>
+                    <button class="btn" onclick="showSubscreen('flashcards')">Review Flashcards</button>
+                </div>
+
+                <div class="practice-card">
+                    <h3>🎭 Practice Scenarios</h3>
+                    <p>Tough PD-style behavioral scenarios — bookmark the hard ones and drill them later</p>
+                    <button class="btn" onclick="showSubscreen('scenarios')">Try Scenarios</button>
                 </div>
             </div>
 
@@ -1146,6 +1206,46 @@
                 <button class="back-btn" onclick="showScreen('resources')">← Back to Resources</button>
                 <h3 style="margin-bottom:16px; color:#1e293b;">🔗 Key Resources</h3>
                 <div id="linksContent"></div>
+            </div>
+
+            <!-- ======== FLASHCARDS (merged from PD Insider Pro v02) ======== -->
+            <div id="flashcards" class="screen">
+                <button class="back-btn" onclick="showScreen('practice')">← Back to Practice</button>
+                <h3 style="margin-bottom:16px; color:#1e293b;">🃏 Spaced Repetition Flashcards</h3>
+                <p style="color:#64748b; font-size:14px; line-height:1.5;">Tap a card to flip it and reveal the PD-insider answer. Mark cards as <strong>Known</strong> once you've mastered them — progress is saved on this device.</p>
+                <div class="flashcard-wrapper">
+                    <div class="flashcard" id="flashcardDiv" onclick="flipCard()">Click to flip</div>
+                </div>
+                <div class="flashcard-controls">
+                    <button class="btn btn-secondary" onclick="prevCard()">← Prev</button>
+                    <button class="btn" onclick="nextCard()">Next →</button>
+                </div>
+                <div class="flashcard-controls">
+                    <button class="btn btn-success" onclick="markCardKnown()">✅ Known</button>
+                    <button class="btn btn-outline" onclick="markCardReview()">📚 Review</button>
+                </div>
+                <div class="flashcard-progress" id="flashcardProgress"></div>
+            </div>
+
+            <!-- ======== PRACTICE SCENARIOS (merged from PD Insider Pro v02) ======== -->
+            <div id="scenarios" class="screen">
+                <button class="back-btn" onclick="showScreen('practice')">← Back to Practice</button>
+                <h3 style="margin-bottom:16px; color:#1e293b;">🎭 Practice Scenarios</h3>
+                <p style="color:#64748b; font-size:14px; line-height:1.5;">PD-style behavioral prompts. Tap the star to bookmark a tough one, then drill just your bookmarks.</p>
+                <div class="scenario-box">
+                    <span id="scenarioText"></span>
+                    <button class="scenario-bookmark-btn" id="bookmarkScenarioBtn" onclick="toggleScenarioBookmark()" title="Bookmark this scenario">☆</button>
+                </div>
+                <div class="flashcard-controls">
+                    <button class="btn" onclick="newScenario()">🔀 New Scenario</button>
+                    <button class="btn btn-outline" id="viewStarredBtn" onclick="toggleStarredView()">⭐ View Bookmarks</button>
+                </div>
+                <div class="flashcard-progress" id="scenarioProgress"></div>
+                <div class="practice-card" style="margin-top:15px;">
+                    <h3>💡 How to answer</h3>
+                    <p>Use the STAR framework — Situation, Task, Action, Result. Then record yourself answering it out loud in a practice session.</p>
+                    <button class="btn" onclick="startSession('behavioral')">Practice Behavioral Questions</button>
+                </div>
             </div>
 
             <!-- ======== SETTINGS ======== -->
@@ -2850,6 +2950,113 @@ function toggleHistory(idx) {
 
 
 
+
+// ==================== FLASHCARDS & SCENARIOS (merged from PD Insider Pro v02) ====================
+// Data ported from Interview_tips_app-v02.html; rendering rewritten in v11 style.
+// localStorage keys kept identical to v02 ('knownFlashcards', 'bookmarkedScenarios')
+// so existing users keep their progress.
+const fcDeck = [
+    {q:"What do PDs value most after the interview invite?", a:"Presence, teamwork, and whether they can work with you at 3am."},
+    {q:"How long does a PD spend on your personal statement?", a:"About 90 seconds. Be authentic."},
+    {q:"What's the #1 mistake in 'Why our program?' answers?", a:"Asking something answered on page 1 of the website."},
+    {q:"What makes a strong LOR?", a:"Specific clinical anecdotes from someone who worked closely with you."},
+    {q:"What should you do within 24 hours after interview?", a:"Send a personalized thank-you note."}
+];
+let fcIdx = 0;
+let fcKnown = [];
+try { fcKnown = JSON.parse(localStorage.getItem('knownFlashcards')) || []; } catch(e) { fcKnown = []; }
+let fcFlipped = false;
+
+function renderFlashcard() {
+    const div = document.getElementById('flashcardDiv');
+    const prog = document.getElementById('flashcardProgress');
+    if (!div || !prog) return;
+    div.textContent = fcFlipped ? fcDeck[fcIdx].a : fcDeck[fcIdx].q;
+    div.classList.toggle('flipped', fcFlipped);
+    const isKnown = fcKnown.includes(fcIdx);
+    prog.textContent = 'Card ' + (fcIdx + 1) + '/' + fcDeck.length + ' | Status: ' + (isKnown ? '✅ Known' : '📚 Review Required') + ' (Total Known: ' + fcKnown.length + '/' + fcDeck.length + ')';
+}
+function flipCard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+function nextCard() { fcIdx = (fcIdx + 1) % fcDeck.length; fcFlipped = false; renderFlashcard(); }
+function prevCard() { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; renderFlashcard(); }
+function markCardKnown() {
+    if (!fcKnown.includes(fcIdx)) {
+        fcKnown.push(fcIdx);
+        localStorage.setItem('knownFlashcards', JSON.stringify(fcKnown));
+    }
+    nextCard();
+}
+function markCardReview() {
+    const i = fcKnown.indexOf(fcIdx);
+    if (i > -1) {
+        fcKnown.splice(i, 1);
+        localStorage.setItem('knownFlashcards', JSON.stringify(fcKnown));
+    }
+    nextCard();
+}
+
+const scPrompts = [
+    "Tell me about a time you showed leadership during a crisis.",
+    "Describe a difficult conversation with a colleague and how you resolved it.",
+    "How do you handle constructive feedback you initially disagree with?",
+    "Why should we rank you above other qualified applicants?",
+    "Tell me about a medical mistake you made and what you learned from it.",
+    "Describe a situation where you had to advocate for a patient against institutional barriers."
+];
+let scIdx = 0;
+let scBookmarks = [];
+try { scBookmarks = JSON.parse(localStorage.getItem('bookmarkedScenarios')) || []; } catch(e) { scBookmarks = []; }
+let scStarredMode = false;
+
+function scCurrentDeck() { return scStarredMode ? scBookmarks : scPrompts; }
+function renderScenario() {
+    const textEl = document.getElementById('scenarioText');
+    const starBtn = document.getElementById('bookmarkScenarioBtn');
+    const prog = document.getElementById('scenarioProgress');
+    if (!textEl) return;
+    const deck = scCurrentDeck();
+    if (deck.length === 0) {
+        textEl.textContent = 'No bookmarked scenarios found. Bookmark tough questions to see them here!';
+        if (starBtn) starBtn.textContent = '☆';
+        if (prog) prog.textContent = '';
+        return;
+    }
+    if (scIdx >= deck.length) scIdx = 0;
+    const current = deck[scIdx];
+    textEl.textContent = '"' + current + '"';
+    if (starBtn) starBtn.textContent = scBookmarks.includes(current) ? '★' : '☆';
+    if (prog) prog.textContent = 'Scenario ' + (scIdx + 1) + '/' + deck.length + (scStarredMode ? ' (bookmarks)' : '');
+}
+function newScenario() {
+    const deck = scCurrentDeck();
+    if (deck.length === 0) return;
+    scIdx = (scIdx + 1) % deck.length;
+    renderScenario();
+}
+function toggleScenarioBookmark() {
+    const deck = scCurrentDeck();
+    if (deck.length === 0) return;
+    const current = deck[scIdx];
+    const i = scBookmarks.indexOf(current);
+    if (i > -1) {
+        scBookmarks.splice(i, 1);
+        if (scStarredMode) scIdx = 0;
+    } else {
+        scBookmarks.push(current);
+    }
+    localStorage.setItem('bookmarkedScenarios', JSON.stringify(scBookmarks));
+    renderScenario();
+}
+function toggleStarredView() {
+    scStarredMode = !scStarredMode;
+    scIdx = 0;
+    const btn = document.getElementById('viewStarredBtn');
+    if (btn) btn.innerHTML = scStarredMode ? '📋 View All Scenarios' : '⭐ View Bookmarks';
+    renderScenario();
+}
+
+renderFlashcard();
+renderScenario();
 </script>
 </body>
 </html>
