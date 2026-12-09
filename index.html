@@ -793,6 +793,12 @@
         }
         .flashcard.flipped { border-color: #4f46e5; background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
         .flashcard-progress { font-size: 0.8rem; text-align: center; margin-top: 0.6rem; font-weight: 600; color: #64748b; }
+        .flashcard-cat { text-align: center; margin-bottom: 8px; }
+        .flashcard-cat span { display: inline-block; background: #4f46e5; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+        .flashcard-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px auto 4px; max-width: 500px; justify-content: center; }
+        .fc-chip { background: #eef2ff; border: 1.5px solid #c7d2fe; color: #4338ca; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+        .fc-chip:hover { border-color: #4f46e5; }
+        .fc-chip.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
         .flashcard-controls { display: flex; gap: 8px; margin-top: 12px; }
         .flashcard-controls .btn { flex: 1; }
         .scenario-box {
@@ -914,10 +920,20 @@
                         <div class="specialty-name">Psychiatry</div>
                         <div class="specialty-count">8 questions</div>
                     </div>
+                    <div class="specialty-card" onclick="startSession('neurology')">
+                        <div class="specialty-icon">⚡</div>
+                        <div class="specialty-name">Neurology</div>
+                        <div class="specialty-count">26 questions</div>
+                    </div>
                     <div class="specialty-card" onclick="startSession('em')">
                         <div class="specialty-icon">🚑</div>
                         <div class="specialty-name">Emergency Med</div>
                         <div class="specialty-count">8 questions</div>
+                    </div>
+                    <div class="specialty-card" onclick="startSession('pathology')">
+                        <div class="specialty-icon">🧫</div>
+                        <div class="specialty-name">Pathology</div>
+                        <div class="specialty-count">26 questions</div>
                     </div>
                     <div class="specialty-card" onclick="startSession('fellowship')">
                         <div class="specialty-icon">🏆</div>
@@ -1224,8 +1240,10 @@
             <div id="flashcards" class="screen">
                 <button class="back-btn" onclick="showScreen('practice')">← Back to Practice</button>
                 <h3 style="margin-bottom:16px; color:#1e293b;">🃏 Spaced Repetition Flashcards</h3>
-                <p style="color:#64748b; font-size:14px; line-height:1.5;">Tap a card to flip it and reveal the PD-insider answer. Mark cards as <strong>Known</strong> once you've mastered them — progress is saved on this device.</p>
+                <p style="color:#64748b; font-size:14px; line-height:1.5;">Tap a card to flip it and reveal the PD-insider answer. Mark cards as <strong>Known</strong> once you've mastered them — progress is saved on this device. Use the category filters to drill one topic at a time.</p>
+                <div class="flashcard-filters" id="flashcardFilters"></div>
                 <div class="flashcard-wrapper">
+                    <div class="flashcard-cat"><span id="flashcardCat"></span></div>
                     <div class="flashcard" id="flashcardDiv" onclick="flipCard()">Click to flip</div>
                 </div>
                 <div class="flashcard-controls">
@@ -1558,6 +1576,62 @@ const QDB = {
         {q:"How do you balance clinical responsibilities with an active research program?",type:"Research",hint:"Protected research time, prioritisation, collaboration. Show you've done this — describe a specific example."},
         {q:"How do you approach mentoring students or residents in research?",type:"Research",hint:"Describe a specific mentee. Setting expectations, feedback, handling setbacks, celebrating success."},
         {q:"Why academic medicine rather than private practice?",type:"Research",hint:"Research, teaching, complex patients, innovation. Show you understand the tenure/promotion process."}
+    ],
+    pathology: [
+        {q:"Why Pathology? When did you first know this was the specialty for you?",type:"General",hint:"Tell a specific story: a case, an autopsy, or a microscopy moment where diagnosis clicked. Show you love the diagnostic puzzle, not that you are avoiding patients."},
+        {q:"Anatomic pathology or clinical pathology — which side draws you more, and why?",type:"General",hint:"Show genuine exposure to both. Name rotations, cases, or mentors. It is fine to lean one way if you show respect for the other."},
+        {q:"Pathologists have limited direct patient contact. How do you feel about that?",type:"General",hint:"Be honest and positive. Every slide is a patient. Mention tumor boards, clinician consultation, and patient impact through accurate, timely diagnosis."},
+        {q:"Tell me about a case where a pathology finding changed a patient's management.",type:"Clinical",hint:"STAR. Present: clinical picture, specimen, your finding, how it redirected treatment. Show you understand downstream impact."},
+        {q:"How comfortable are you with autopsy? What experience do you have with postmortem examination?",type:"General",hint:"Be straightforward about your exposure level. Show respect for the deceased and families, and curiosity about clinicopathologic correlation."},
+        {q:"Grossing specimens is detailed, methodical work. How do you maintain accuracy and focus over a long grossing session?",type:"Behavioral",hint:"Describe your system: orientation first, measurements twice, inking margins, dictation discipline, asking for help when fatigued. Attention to detail is the point."},
+        {q:"A surgeon calls you, frustrated, disputing your frozen section diagnosis. How do you handle it?",type:"Behavioral",hint:"Stay calm and professional. Re-examine the slide, explain your reasoning and limitations, offer a second look or defer to permanent sections. Patient safety over ego."},
+        {q:"How do you communicate a critical value or an unexpected cancer diagnosis to the treating team?",type:"Clinical",hint:"Call promptly, speak directly to the responsible clinician, document read-back. Unexpected malignancy gets a phone call, never just a report in the chart."},
+        {q:"During a frozen section the tissue is equivocal and the surgeon is waiting. What do you do?",type:"Clinical",hint:"Know your limits. Deeper levels, touch prep, honest communication of uncertainty, defer to permanents when needed. A wrong fast answer is worse than a careful one."},
+        {q:"Your diagnosis differs from the outside institution's diagnosis on a referred case. How do you handle the discrepancy?",type:"Clinical",hint:"Review both sets of slides, use ancillary studies, seek intradepartmental consensus, issue an amended report and call the clinician. Frame it as patient care, not competition."},
+        {q:"What is the pathologist's role at a multidisciplinary tumor board?",type:"General",hint:"You present the diagnosis, staging, margins, and molecular results, and help the team decide treatment. Preparation and clear communication are everything."},
+        {q:"Some see pathologists as behind the scenes. How do you view the pathologist's role on the care team?",type:"General",hint:"The doctor's doctor. Diagnosis drives most management decisions. Mention consultation, stewardship of testing, and quality roles."},
+        {q:"You discover a laboratory error that may have affected a result already reported. What do you do?",type:"Behavioral",hint:"Patient safety first: notify the clinician, correct and amend the report, disclose per policy, root-cause analysis, system fix. Never hide an error."},
+        {q:"Which area of clinical pathology interests you most — transfusion medicine, microbiology, chemistry, or hematopathology — and why?",type:"General",hint:"Name one or two with a real reason: a case, rotation, or research exposure. Show you know what the daily work involves."},
+        {q:"A nurse reports a patient having a reaction during a blood transfusion. Walk me through your response.",type:"Clinical",hint:"Stop the transfusion, clerical check, notify blood bank, order DAT and hemolysis workup, support the patient, document and investigate before releasing more units."},
+        {q:"How do you see digital pathology and artificial intelligence changing diagnostic practice?",type:"General",hint:"Show balanced enthusiasm: image analysis, workload triage, remote sign-out, quality checks. Emphasize the pathologist validates and remains accountable."},
+        {q:"Tell me about your research experience or research interests in pathology.",type:"General",hint:"Describe your role, methods (IHC, molecular, outcomes data), and findings concretely. Connect it to the kind of questions you want to study in residency."},
+        {q:"What fellowship are you considering after pathology residency?",type:"General",hint:"Surgical pathology, hematopathology, cytopathology, forensic, molecular, GI, dermpath — any is fine if genuine. Show exposure and a career logic."},
+        {q:"Microscopic diagnosis is a skill built over years of looking at slides. How have you prepared for that learning curve?",type:"General",hint:"Mention histology and pathology coursework, slide sessions, shadowing sign-out, atlases, unknown conferences. Show patience and visual learning habits."},
+        {q:"Tell me about a time you caught an error or discrepancy that others had missed.",type:"Behavioral",hint:"STAR. Show your checking process, how you raised it professionally, and the outcome. Detail orientation without arrogance."},
+        {q:"Sign-out days can be long with many cases competing for attention. How do you prioritise without compromising accuracy?",type:"Behavioral",hint:"Triage by clinical urgency (frozens, critical cases first), systematic workflow, knowing when to get a second opinion, never rushing a hard case."},
+        {q:"A clinician presses you for a definitive diagnosis before the immunostains are back. How do you respond?",type:"Behavioral",hint:"Give a clear preliminary impression with its limits, explain what the stains will resolve and when, and document the conversation. Do not overcall to please."},
+        {q:"What experience do you have with cytopathology or fine needle aspiration?",type:"Clinical",hint:"Describe clinics or rotations observed, adequacy assessment, rapid on-site evaluation, and how cytology correlates with surgical pathology."},
+        {q:"How would you explain an autopsy finding to a grieving family member who asks what happened?",type:"Behavioral",hint:"Plain language, empathy, no jargon. Answer what you know, be honest about what remains uncertain, and respect the family's grief and beliefs."},
+        {q:"Give an example of a molecular or biomarker result that changed how a cancer is treated.",type:"Clinical",hint:"Pick one you know well: HER2, EGFR, BRAF, MSI, or PD-L1. Explain the test, the result, and the therapy it unlocked. Show you follow the literature."},
+        {q:"Why are you interested in our pathology program specifically?",type:"General",hint:"Research required. Name case volume and mix, AP/CP balance, fellowship placement, specific faculty or labs. Generic answers fail here."}
+    ],
+    neurology: [
+        {q:"Why Neurology? When did you know this was your specialty?",type:"General",hint:"Tell a specific story: a patient, a localisation puzzle, a mentor. Show fascination with the nervous system plus commitment to its patients, not just the science."},
+        {q:"Walk me through how you localise the lesion in a patient with right arm and leg weakness.",type:"Clinical",hint:"Think aloud systematically: upper vs lower motor neuron signs, cortical vs subcortical vs cord vs peripheral, associated signs (aphasia, face involvement). Localise before you image."},
+        {q:"A patient arrives 90 minutes after onset of left MCA stroke symptoms. Walk me through your approach.",type:"Clinical",hint:"ABC, glucose, NIHSS, last-known-well, non-contrast CT, thrombolysis window and contraindications, thrombectomy criteria, parallel processing with the stroke team."},
+        {q:"How comfortable are you with performing and presenting the neurological examination?",type:"General",hint:"Be honest about your level. Describe your structured exam, how you practise, and how you use the exam to localise before ordering tests."},
+        {q:"A patient's symptoms do not localise and the workup so far is normal. How do you approach this diagnostic uncertainty?",type:"Clinical",hint:"Re-take the history, re-examine, broaden the differential (functional, metabolic, psychiatric mimics), involve the patient honestly, arrange close follow-up. Never dismiss the patient."},
+        {q:"Which neurology subspecialty interests you most, and why?",type:"General",hint:"Epilepsy, vascular, movement, neuromuscular, neuroimmunology, cognitive, neurocritical care — any is fine if genuine. Show exposure: clinics, EEG reading, cases."},
+        {q:"Tell me about a neurology case that has stayed with you.",type:"Behavioral",hint:"STAR. Choose a case with diagnostic reasoning and a human dimension. Show what it taught you about neurology and about yourself."},
+        {q:"How would you tell a patient they have ALS? Or that their symptoms are multiple sclerosis?",type:"Behavioral",hint:"SPIKES: private setting, assess understanding, give information in stages, respond to emotion, agree on next steps and support. Never deliver and rush out."},
+        {q:"Neurology means long relationships with patients whose diseases progress. How do you approach that?",type:"General",hint:"Continuity is a privilege here. Mention knowing the family, anticipatory guidance, multidisciplinary support, and honest hope. Show you are not only drawn to acute cases."},
+        {q:"Walk me through your management of status epilepticus.",type:"Clinical",hint:"ABC and glucose, IV lorazepam first-line, second-line levetiracetam or fosphenytoin, refractory pathway with ICU and continuous EEG, search for the cause in parallel."},
+        {q:"What is your experience or interest in EEG and EMG/nerve conduction studies?",type:"General",hint:"Describe any exposure honestly: epilepsy monitoring, EMG lab, cases. Show you understand what these tests answer and their limits."},
+        {q:"An elderly inpatient becomes acutely confused overnight. How do you approach it?",type:"Clinical",hint:"Delirium workup: vitals, glucose, infection, medications, metabolic causes, pain and retention, focused neuro exam for focal signs. Treat the cause, protect the patient."},
+        {q:"Tell me about a difficult goals-of-care conversation after a devastating stroke.",type:"Behavioral",hint:"STAR with SPIKES elements. Show empathy, clarity about prognosis and uncertainty, eliciting the patient's values, and supporting the family either way."},
+        {q:"Tell me about a time you worked across specialties — neurosurgery, psychiatry, radiology — on a complex case.",type:"Behavioral",hint:"STAR. Show clear communication, respect for each team's expertise, and keeping the patient at the centre of disagreements."},
+        {q:"Which headache presentations make you reach for urgent imaging?",type:"Clinical",hint:"Red flags: thunderclap, worst-ever, fever with meningism, papilloedema, new deficit, age over 50 new onset, cancer or immunosuppression, positional or exertional pattern."},
+        {q:"How do you approach a patient you suspect has functional neurological disorder?",type:"Clinical",hint:"Diagnose by positive signs (Hoover sign, inconsistency), explain the diagnosis positively and honestly, involve physiotherapy and psychology, never say 'it is all in your head'."},
+        {q:"Neurology call means stroke alerts at 3 a.m. How do you handle night float and sustain yourself?",type:"Behavioral",hint:"Be honest. Mention preparation, team reliance, sleep discipline, and specific recovery habits. Programs are screening for resilience and reliability."},
+        {q:"Tell me about your research experience or interests in neurology.",type:"General",hint:"Describe your role, methods, and findings concretely. Connect it to questions you want to pursue in residency and the mentors you would seek."},
+        {q:"What fellowship are you considering after neurology residency?",type:"General",hint:"Name a genuine interest with exposure behind it. It is fine to be undecided between two if you explain what will help you decide."},
+        {q:"How do you work up a patient with progressive cognitive decline?",type:"Clinical",hint:"History from patient and informant, cognitive testing, labs (B12, TSH), MRI, screen for depression and reversible causes, discuss diagnosis and planning with the family."},
+        {q:"How do you approach reading neuroimaging in a patient with a new focal deficit?",type:"Clinical",hint:"Start from your localisation, review systematically (blood, bone, brain, CSF spaces), correlate clinically, discuss with neuroradiology. Imaging confirms the exam, not replaces it."},
+        {q:"Tell me about a case where the diagnosis stayed unclear even after a full workup. What did you do?",type:"Behavioral",hint:"STAR. Show intellectual honesty, safety-netting, follow-up planning, literature review, and how you communicated uncertainty to the patient."},
+        {q:"How do you counsel a patient newly diagnosed with epilepsy about driving and daily safety?",type:"Clinical",hint:"Know your state's reporting rules and seizure-free period, discuss bathing, heights, and supervision honestly, document the conversation, involve family with consent."},
+        {q:"A patient with chronic migraine keeps requesting opioids in the ED. How do you handle it?",type:"Clinical",hint:"Empathy first: validate the pain, explain why opioids worsen migraine long-term, offer effective alternatives and a preventive plan, coordinate with their neurologist."},
+        {q:"Why neurology rather than neurosurgery or psychiatry?",type:"General",hint:"Show you know all three. Emphasise diagnosis, localisation, longitudinal medical management, and the breadth of neurology. Never disparage the other fields."},
+        {q:"Why are you interested in our neurology program specifically?",type:"General",hint:"Research required. Name stroke volume, subspecialty clinics, EEG/EMG exposure, fellowship placement, specific faculty. Generic answers fail here."}
     ]
 };
 
@@ -1647,7 +1721,8 @@ function startSession(type) {
     const labels = {
         general:'General', behavioral:'Behavioral', clinical:'Clinical', redflag:'Red Flag',
         im:'Internal Medicine', fm:'Family Medicine', peds:'Pediatrics', surgery:'Surgery',
-        psych:'Psychiatry', em:'Emergency Med', fellowship:'Fellowship', research:'Research'
+        psych:'Psychiatry', em:'Emergency Med', fellowship:'Fellowship', research:'Research',
+        pathology:'Pathology', neurology:'Neurology'
     };
     document.getElementById('session-type-label').textContent = labels[type] || type;
     window.scrollTo(0,0);
@@ -2989,30 +3064,121 @@ function toggleHistory(idx) {
 // Data ported from Interview_tips_app-v02.html; rendering rewritten in v11 style.
 // localStorage keys kept identical to v02 ('knownFlashcards', 'bookmarkedScenarios')
 // so existing users keep their progress.
+const fcCategories = ["First Impressions", "Common Questions", "Behavioral & STAR", "Red Flags & Gaps", "About the Program", "Virtual Interview", "Professionalism & Etiquette", "After the Interview"];
 const fcDeck = [
-    {q:"What do PDs value most after the interview invite?", a:"Presence, teamwork, and whether they can work with you at 3am."},
-    {q:"How long does a PD spend on your personal statement?", a:"About 90 seconds. Be authentic."},
-    {q:"What's the #1 mistake in 'Why our program?' answers?", a:"Asking something answered on page 1 of the website."},
-    {q:"What makes a strong LOR?", a:"Specific clinical anecdotes from someone who worked closely with you."},
-    {q:"What should you do within 24 hours after interview?", a:"Send a personalized thank-you note."}
+    {q:"What do PDs value most after the interview invite?", a:"Presence, teamwork, and whether they can work with you at 3am.", cat:"First Impressions"},
+    {q:"How long does a PD spend on your personal statement?", a:"About 90 seconds. Be authentic.", cat:"First Impressions"},
+    {q:"What's the #1 mistake in 'Why our program?' answers?", a:"Asking something answered on page 1 of the website.", cat:"About the Program"},
+    {q:"What makes a strong LOR?", a:"Specific clinical anecdotes from someone who worked closely with you.", cat:"First Impressions"},
+    {q:"What should you do within 24 hours after interview?", a:"Send a personalized thank-you note.", cat:"After the Interview"},
+    {q:"'Tell me about yourself' — how should you structure your answer?", a:"Use past-present-future: where you trained and what shaped you, what you are doing now and the skills it built, then why this specialty and program are your next step. Keep it to about 90 seconds to two minutes, and end in a way that invites follow-up questions in territory you know well.", cat:"First Impressions"},
+    {q:"When does the interview evaluation actually begin?", a:"Long before your first scheduled session. Faculty and residents notice whether you arrive early, greet people warmly, and stay engaged during the tour and social events. Program coordinators are asked for their impressions too, so be gracious to every single person you meet — all of it counts.", cat:"First Impressions"},
+    {q:"What does confident body language look like to an interviewer?", a:"Sit upright, keep steady eye contact, smile naturally, and put your phone completely away. A calm, unhurried manner signals that you will be composed with patients and families at difficult moments. Faculty are quietly asking themselves one question: 'Would I trust this person on my team at 3 a.m.?'", cat:"First Impressions"},
+    {q:"How do you answer 'What is your greatest weakness?'", a:"Name a real weakness, not a disguised strength — interviewers see straight through 'I am a perfectionist.' Explain the concrete steps you have taken to improve and give brief evidence that they are working. Honesty plus a growth plan reads as maturity, which is exactly what programs want in a resident.", cat:"Common Questions"},
+    {q:"'Where do you see yourself in five years?' — what is the PD listening for?", a:"Commitment to the specialty and a plausible direction, not a scripted promise. Mention interests you may grow into — teaching, research, a fellowship, community practice — and tie them to what the program offers. It is fine to say your plans will evolve; curiosity sounds far better than a rigid script.", cat:"Common Questions"},
+    {q:"How do you answer 'Why this specialty?' convincingly?", a:"Anchor it in real experiences: a patient, a rotation, or a mentor who showed you this field's daily work. Connect those moments to your skills and values, and be specific about what this specialty lets you do that others do not. Avoid leading with lifestyle or income — faculty can tell the difference instantly.", cat:"Common Questions"},
+    {q:"What should you do when you don't know the answer to a question?", a:"Say so honestly, then reason out loud: 'I am not certain, but here is how I would approach it,' and explain how you would find the answer or keep the patient safe in the meantime. Programs would far rather train someone who knows their limits than someone who bluffs. Curiosity and safety awareness score points; confident guessing loses them.", cat:"Common Questions"},
+    {q:"'Why should we choose you?' — how do you answer without sounding arrogant?", a:"Offer one or two things that genuinely distinguish you — a language you speak, research experience, years of clinical work, resilience from an unusual path — and connect each to a need the program actually has. Specific and humble beats superlatives. End by expressing enthusiasm for contributing to their team, not just for being selected.", cat:"Common Questions"},
+    {q:"How do you answer 'Tell me about a challenge you have overcome'?", a:"Use a brief STAR arc: the situation in one or two lines, what you did, and what changed. Choose something real — adapting to a new country, a demanding job during training, a family responsibility — and finish with the strength it built that you will bring to residency. The reflection at the end matters more than the hardship itself.", cat:"Common Questions"},
+    {q:"What is the STAR method, and why do faculty rely on it?", a:"STAR stands for Situation, Task, Action, Result: set the scene briefly, state your responsibility, describe what YOU did, and share the outcome. Faculty love it because it turns vague claims like 'I am a team player' into verifiable evidence. Spend most of your time on Action and Result — that is where your judgment shows.", cat:"Behavioral & STAR"},
+    {q:"How many stories should you prepare for behavioral questions?", a:"Prepare five or six versatile stories you know deeply: a team conflict, a mistake or failure, a leadership moment, a difficult patient or family, receiving tough feedback, and going above and beyond. One strong story can be adapted to many different questions, and depth beats a long list of shallow examples you barely remember.", cat:"Behavioral & STAR"},
+    {q:"'Tell me about a conflict with a colleague' — where is the trap?", a:"The trap is blaming the other person. Faculty want to see you listen, assume good intent, address the issue directly and respectfully, and preserve the relationship. Describe what you said and did, how the situation resolved, and what you learned. Never badmouth anyone — it makes you look like the problem.", cat:"Behavioral & STAR"},
+    {q:"How should you talk about a medical error you were involved in?", a:"Own your part plainly, describe how the patient was protected and the error disclosed, and explain what you changed afterward — a checklist, a double-check habit, a system fix. Programs are assessing honesty and insight, not perfection. Minimizing, hiding, or blaming the system alone are the answers that worry them.", cat:"Behavioral & STAR"},
+    {q:"How long should a behavioral answer be?", a:"Aim for 60 to 90 seconds — long enough for a complete STAR arc, short enough to hold attention. Practice with a timer, because rambling is the most common way strong stories lose their impact. Watch your interviewer: if they lean in or follow up, you are on track; if they glance away, wrap up with the result.", cat:"Behavioral & STAR"},
+    {q:"What if a behavioral question doesn't match any story you prepared?", a:"Take a breath and a brief pause — thinking before answering looks mature, not weak. Adapt your nearest story honestly ('This is a slightly different situation, but it taught me...'), or draw on experiences from research, volunteering, or life outside medicine. Interviewers care about the qualities revealed far more than the exact setting.", cat:"Behavioral & STAR"},
+    {q:"How do you explain a gap in your training or CV?", a:"Be brief, factual, and forward-looking: what the gap was, what you did during it — clinical work, research, exams, family care — and why you are ready now. One or two calm sentences usually suffice; over-explaining signals insecurity. Prepare this answer in advance so it comes out smoothly rather than defensively.", cat:"Red Flags & Gaps"},
+    {q:"How do you address a failed USMLE attempt in the interview?", a:"Own it in a sentence or two: acknowledge the result, name what was different in your preparation the second time, and point to the evidence since — a passed retake, later scores, strong clinical evaluations. Do not blame circumstances or examiners, even if they played a role. PDs respect the comeback story when it is backed by results.", cat:"Red Flags & Gaps"},
+    {q:"How do you handle questions about a lower-than-hoped Step score?", a:"Do not apologize repeatedly or dwell on it — one brief acknowledgment is enough. Pivot to the fuller picture: your clinical grades, letters describing your bedside work, research, and your upward trend. Programs invited you because the whole file persuaded them; the interview is your chance to show you are more than one number.", cat:"Red Flags & Gaps"},
+    {q:"Should you raise your own red flag before the interviewer does?", a:"If something is prominent in your file — a gap, an attempt, a leave — a brief, calm mention on your own terms can build trust, especially when an open question gives it a natural place. Keep it short, take ownership, and pivot to growth. Do not open with it or rehearse a long defense; confidence is the message.", cat:"Red Flags & Gaps"},
+    {q:"How do you answer questions about visa sponsorship or ECFMG certification?", a:"Know your exact status and state it confidently in one or two sentences — which visa you need, your certification status, and any steps already completed. Programs mainly want certainty that there will be no surprises or delays. Answer factually, then steer back to your fit for the program; never apologize for your status.", cat:"Red Flags & Gaps"},
+    {q:"What must you never do when explaining a setback?", a:"Never blame others, make excuses, contradict your application, or become defensive — and never invent details. Faculty forgive setbacks; they do not forgive dishonesty or lack of insight. The formula that works is ownership, the lesson learned, and evidence of change, delivered calmly and briefly.", cat:"Red Flags & Gaps"},
+    {q:"How much research should you do on a program before interviewing?", a:"Study the website properly: curriculum structure, rotation sites, fellowship placements, research tracks, and the residents' and PD's pages. Prepare two or three specific things that genuinely attract you — a clinic, a track, a faculty project — because 'Why our program?' is guaranteed, and generic answers are forgettable. Specificity is the sincerest form of interest.", cat:"About the Program"},
+    {q:"What are strong questions to ask the program director?", a:"Ask about mentorship, how residents grow in autonomy, fellowship or job placement of recent graduates, and how the program supports goals like yours. These questions show ambition and fit while giving you real information. Listen carefully to the answers — your follow-up questions often impress more than your prepared ones.", cat:"About the Program"},
+    {q:"What should you ask residents at the pre-interview dinner or social?", a:"Residents will tell you the truth about culture: why they chose the program, what surprised them, how supported they feel, and what they would change. Ask warmly and listen more than you talk. Remember the social is still part of the interview — residents report their impressions, so be the colleague they would want to work with.", cat:"About the Program"},
+    {q:"Which topics should you avoid as your first questions to a program?", a:"Do not lead with salary, vacation days, call frequency, or moonlighting — those details are in the contract materials, and asking early signals the wrong priorities. If logistics genuinely matter to you, raise them later in the season or with the coordinator, framed professionally. First impressions should be about training, mentorship, and fit.", cat:"About the Program"},
+    {q:"How do you prove your interest is in THIS program, not every program?", a:"Name specifics only this program has: a particular rotation, community clinic, research group, or curriculum feature, and connect it to your own goals or background. Mentioning the city or the patient population you hope to serve also lands well. If your answer could be pasted into any interview, rewrite it until it could not.", cat:"About the Program"},
+    {q:"Where exactly should your camera be on a virtual interview?", a:"At eye level, roughly an arm's length away, so your head and shoulders fill the frame like a conversation across a desk. Stack books under a laptop if needed — looking down at a camera reads as disengaged. Look into the camera lens when you answer, not at your own video, to simulate eye contact.", cat:"Virtual Interview"},
+    {q:"How should you set up your virtual interview space?", a:"Choose a quiet room with a plain, tidy background and light falling on your face from the front — never a bright window behind you. Close other programs, silence notifications, and put a note on the door. Faculty notice chaos behind you, and a calm, prepared setup quietly says you will be calm and prepared on the wards.", cat:"Virtual Interview"},
+    {q:"When should you test your technology, and what belongs on the checklist?", a:"Test the day before AND the morning of: platform login, camera, microphone, speaker, and internet speed, ideally with a practice call to a friend. Charge your device, keep a phone hotspot ready as backup, and have the program coordinator's phone number within reach. Most virtual disasters are preventable in ten minutes.", cat:"Virtual Interview"},
+    {q:"What should you wear for a virtual interview?", a:"Full professional attire, head to toe — dressing completely puts you in a professional mindset, and you may need to stand unexpectedly. Choose solid colors over busy patterns or stripes, which shimmer on camera. Keep jewelry and accessories simple, and check how you look on screen before the first session begins.", cat:"Virtual Interview"},
+    {q:"How do you build rapport through a screen?", a:"Compensate for the distance: smile a little more, nod to show listening, and use your interviewer's name naturally. Speak slightly slower than usual and pause a beat before answering, because small audio delays cause people to talk over each other. Energy flattens on video, so let your enthusiasm for the specialty show in your voice.", cat:"Virtual Interview"},
+    {q:"What do you do if your connection drops mid-interview?", a:"Do not panic — programs have seen this many times and will judge your composure, not your internet. Rejoin as quickly as you can, apologize briefly once, and pick up the thread of the conversation. If video will not recover, offer to continue by phone. Having the coordinator's number saved beforehand turns a crisis into a two-minute hiccup.", cat:"Virtual Interview"},
+    {q:"How should you open the conversation when you meet your interviewer?", a:"Stand, smile, offer a firm handshake if appropriate, and introduce yourself clearly: 'I'm Dr. ___, thank you for meeting with me.' A few moments of light small talk — their day, the program, the city — is normal and welcome; follow their lead and keep it warm and brief. First-minute ease sets the tone for everything that follows.", cat:"Professionalism & Etiquette"},
+    {q:"Why do programs ask coordinators and staff for their impressions of you?", a:"Because how you treat people who cannot advance your career reveals your character. Be courteous and patient with coordinators, administrators, and everyone who helps schedule or guide your day — they are often asked directly whether you were pleasant to deal with. More than one strong applicant has been quietly undone by rudeness to staff.", cat:"Professionalism & Etiquette"},
+    {q:"What should you never say about your medical school or previous institutions?", a:"Never criticize them — not the training, the attendings, the system, or the country. If asked about differences, frame them positively: what each place taught you and why you are seeking this next step. Badmouthing a former institution makes faculty wonder what you will say about theirs in three years.", cat:"Professionalism & Etiquette"},
+    {q:"Is the pre-interview dinner really part of the evaluation?", a:"Yes — residents are asked who they would enjoy working with, and dinners are where that impression forms. Be social, ask questions, eat neatly, and keep conversation professional and kind; avoid gossip, controversy, and dominating the table. If alcohol is served, declining politely is always acceptable — nobody has ever been ranked lower for drinking water.", cat:"Professionalism & Etiquette"},
+    {q:"What phone etiquette do faculty expect on interview day?", a:"Your phone should be silenced and out of sight from the moment you arrive until you leave — including tours, breaks, and the social. Checking it mid-conversation signals that something else matters more than the people in front of you. If you are expecting an emergency call, mention it in advance; otherwise, the phone simply does not exist that day.", cat:"Professionalism & Etiquette"},
+    {q:"How do you close an interview session strongly?", a:"Thank the interviewer by name, mention one specific thing from your conversation that increased your interest, and express genuine enthusiasm for the program. A closing like 'Speaking with you has only strengthened my interest in training here' leaves warmth without making promises. Then carry the same energy into the next room — consistency across the day is what faculty compare notes on.", cat:"Professionalism & Etiquette"},
+    {q:"What makes a thank-you email actually effective?", a:"Send it within 24 hours, keep it short, and personalize it: thank them by name and mention one specific moment from your conversation — a case discussed, advice given, a program feature you explored. Generic mass emails are obvious and forgettable. Proofread twice; a careless typo in a thank-you note undoes the polish of the whole day.", cat:"After the Interview"},
+    {q:"Can a program ask you where you plan to rank them?", a:"No. Under NRMP rules, programs may not ask applicants to reveal their ranking intentions, and you cannot be required to disclose them. If it comes up, answer gracefully and vaguely: 'I am very impressed with your program and will be ranking my choices carefully.' Knowing the rule keeps you calm instead of feeling cornered.", cat:"After the Interview"},
+    {q:"Should you tell a program 'I will rank you number one'?", a:"Only if it is completely true — and never to more than one program. Such statements are not binding, and programs know some applicants say them loosely, so the words carry limited weight; but being caught saying it to several programs destroys trust. A sincere expression of strong interest is safer and more professional than a promise.", cat:"After the Interview"},
+    {q:"How do letters of intent work, and should you send one?", a:"A single, sincere letter to your genuine top choice late in the season — stating that you will rank them first, and why — is acceptable and occasionally helps. Send it to one program only, keep it brief and professional, and do not expect a reply or a commitment in return. Sending 'intent' letters to multiple programs is exactly the behavior that makes PDs discount all of them.", cat:"After the Interview"},
+    {q:"How should you build your rank order list when the season ends?", a:"Rank programs in your true order of preference — where you most want to train, first — not in the order you think they will rank you. The Match algorithm is designed to work in the applicant's favor when you rank honestly. And do not leave off any program you would accept; going unmatched is far worse than matching at your fifth choice.", cat:"After the Interview"}
 ];
 let fcIdx = 0;
 let fcKnown = [];
 try { fcKnown = JSON.parse(localStorage.getItem('knownFlashcards')) || []; } catch(e) { fcKnown = []; }
 let fcFlipped = false;
+let fcFilter = 'All';
 
+function fcViewIndices() {
+    const list = [];
+    for (let i = 0; i < fcDeck.length; i++) {
+        if (fcFilter === 'All' || fcDeck[i].cat === fcFilter) list.push(i);
+    }
+    return list;
+}
+function renderFlashcardFilters() {
+    const wrap = document.getElementById('flashcardFilters');
+    if (!wrap) return;
+    let html = '';
+    ['All'].concat(fcCategories).forEach(function(c) {
+        const safe = c.replace(/&/g, '&amp;');
+        html += '<button class="fc-chip' + (fcFilter === c ? ' active' : '') + '" onclick="setFlashcardFilter(\'' + safe + '\')">' + safe + '</button>';
+    });
+    wrap.innerHTML = html;
+}
+function setFlashcardFilter(cat) {
+    fcFilter = cat;
+    const view = fcViewIndices();
+    if (view.indexOf(fcIdx) === -1) fcIdx = view.length ? view[0] : 0;
+    fcFlipped = false;
+    renderFlashcardFilters();
+    renderFlashcard();
+}
 function renderFlashcard() {
     const div = document.getElementById('flashcardDiv');
     const prog = document.getElementById('flashcardProgress');
+    const catEl = document.getElementById('flashcardCat');
     if (!div || !prog) return;
-    div.textContent = fcFlipped ? fcDeck[fcIdx].a : fcDeck[fcIdx].q;
+    const card = fcDeck[fcIdx];
+    div.textContent = fcFlipped ? card.a : card.q;
     div.classList.toggle('flipped', fcFlipped);
+    if (catEl) catEl.textContent = card.cat;
+    const view = fcViewIndices();
+    const pos = view.indexOf(fcIdx);
     const isKnown = fcKnown.includes(fcIdx);
-    prog.textContent = 'Card ' + (fcIdx + 1) + '/' + fcDeck.length + ' | Status: ' + (isKnown ? '✅ Known' : '📚 Review Required') + ' (Total Known: ' + fcKnown.length + '/' + fcDeck.length + ')';
+    prog.textContent = 'Card ' + (pos + 1) + ' of ' + view.length + ' — ' + card.cat + ' · ' + (isKnown ? '✅ Known' : '📚 Review') + ' · Known: ' + fcKnown.length + '/' + fcDeck.length + ' overall';
 }
 function flipCard() { fcFlipped = !fcFlipped; renderFlashcard(); }
-function nextCard() { fcIdx = (fcIdx + 1) % fcDeck.length; fcFlipped = false; renderFlashcard(); }
-function prevCard() { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; renderFlashcard(); }
+function nextCard() {
+    const view = fcViewIndices();
+    if (!view.length) return;
+    let p = view.indexOf(fcIdx);
+    p = (p === -1) ? 0 : (p + 1) % view.length;
+    fcIdx = view[p];
+    fcFlipped = false;
+    renderFlashcard();
+}
+function prevCard() {
+    const view = fcViewIndices();
+    if (!view.length) return;
+    let p = view.indexOf(fcIdx);
+    p = (p === -1) ? 0 : (p - 1 + view.length) % view.length;
+    fcIdx = view[p];
+    fcFlipped = false;
+    renderFlashcard();
+}
 function markCardKnown() {
     if (!fcKnown.includes(fcIdx)) {
         fcKnown.push(fcIdx);
@@ -3089,6 +3255,7 @@ function toggleStarredView() {
     renderScenario();
 }
 
+renderFlashcardFilters();
 renderFlashcard();
 renderScenario();
 </script>
