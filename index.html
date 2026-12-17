@@ -928,6 +928,11 @@
                     <p>What faculty actually say about you in the rank meeting — leadership without a title, and the one sentence they repeat</p>
                     <button class="btn" onclick="showSubscreen('pdinsights')">Read the Lesson</button>
                 </div>
+                <div class="practice-card" style="border-left-color:#0ea5e9;">
+                    <h3>👂 What PDs Really Listen For</h3>
+                    <p>Once you are invited, they are looking for a reason to say yes — the pause, the gap, the stumble, your questions, and the moment worth retelling</p>
+                    <button class="btn" onclick="showSubscreen('pdlisten')">Read the Lesson</button>
+                </div>
             </div>
 
             <!-- ======== SPECIALTY SELECTION ======== -->
@@ -1384,6 +1389,27 @@
                 </div>
             </div>
 
+
+            <!-- ======== WHAT PDS REALLY LISTEN FOR ======== -->
+            <div id="pdlisten" class="screen">
+                <button class="back-btn" onclick="showScreen('practice')">← Back to Practice</button>
+                <h3 style="margin-bottom:8px; color:#1e293b;">👂 What PDs Really Listen For</h3>
+                <p style="color:#475569; font-size:15px; line-height:1.6;">Here is the reassuring truth about interview day: by the time you are invited, your file has already been judged worth a conversation. From that point, most program directors are not hunting for reasons to reject you — they are listening for a reason to say yes. Adapted from a program director's post; the five moments below are where that yes is usually found.</p>
+                <div class="practice-card" style="border-left-color:#0ea5e9;"><h3>1. ⏸️ The Pause</h3><p>A candidate who stops, thinks, and then answers sounds honest and thoughtful. A candidate who fills every silence instantly can sound rehearsed. Taking a breath before a hard question is not weakness — it is what careful doctors do before acting.</p><p><strong style="color:#0ea5e9;">Thinking mid-answer reads as honesty, not unpreparedness.</strong></p></div>
+<div class="practice-card" style="border-left-color:#8b5cf6;"><h3>2. 🕳️ The Gap</h3><p>The year away, the failed attempt, the score you worry about — the committee saw all of it before inviting you. If it were disqualifying, you would not be in the room. Explain it briefly and calmly, show what changed, and move on; do not spend the interview apologizing for a file they already accepted.</p><p><strong style="color:#8b5cf6;">You were invited with the gap in full view.</strong></p></div>
+<div class="practice-card" style="border-left-color:#f97316;"><h3>3. 🤕 The Stumble</h3><p>One weak answer rarely moves anyone's rank. What faculty remember is the pattern across the whole hour — and how you recovered. A candidate who stumbles once, steadies, and finishes warmly leaves a better impression than a flawless but flat performance.</p><p><strong style="color:#f97316;">The arc of the hour matters more than any single answer.</strong></p></div>
+<div class="practice-card" style="border-left-color:#14b8a6;"><h3>4. ❓ The Question You Asked</h3><p>Your questions reveal whether you can picture yourself there. Asking something specific about the residents, the patient population, or life in the city tells faculty you are already imagining your place in the program — and genuine curiosity is the easiest yes to give.</p><p><strong style="color:#14b8a6;">Specific questions show you see yourself there.</strong></p></div>
+<div class="practice-card" style="border-left-color:#e11d48;"><h3>5. 🔁 The Moment Worth Retelling</h3><p>In the rank meeting, someone has to speak for you. Give that advocate one moment they can retell — a patient who changed you, a decision you owned, the real reason you chose this field. Vague praise evaporates; a small, vivid moment survives.</p><p><strong style="color:#e11d48;">Give your advocate something to say.</strong></p></div>
+
+                <div class="practice-card" style="border-left-color:#0ea5e9; background:linear-gradient(135deg,#f0f9ff,#fdf2f8);">
+                    <h3>💙 The Closing Truth</h3>
+                    <p>Most of what candidates fear is forgiven in the first five minutes. What wins people over is small, specific, and human. You do not need a perfect interview — you need to give someone in that room a reason to fight for you.</p>
+                    <p><strong>Prepare your moment: what is the one story your advocate will retell?</strong></p>
+                    <button class="btn" onclick="startSession('behavioral')">Practice It Out Loud 🎙️</button>
+                    <button class="btn btn-secondary" onclick="showSubscreen('flashcards')">Review the Flashcards 🃏</button>
+                </div>
+            </div>
+
             <!-- ======== SETTINGS ======== -->
             <div id="settings" class="screen">
                 <h3 style="margin-bottom:18px; color:#1e293b;">⚙️ Settings</h3>
@@ -1599,7 +1625,10 @@ const QDB = {
         {q:"Tell me about a time you had to handle multiple urgent priorities at once.",type:"Behavioral",hint:"Show triage thinking, calm under pressure, communication with team, and outcome."},
         {q:"Tell me about a time you led without a title.",type:"Behavioral",hint:"The rank-meeting question. Pick an unassigned job you filled, use STAR, add a number (how many people, how long, what changed), and end with the one honest sentence faculty can repeat about you." },
         {q:"Tell me about something you built that kept running after you left.",type:"Behavioral",hint:"A study group, tutoring schedule, or workflow. Show you built a system, not just effort: how you organized it, who took over, and evidence it outlasted you." },
-        {q:"Describe a hard conversation you had with a peer or team member.",type:"Behavioral",hint:"Correcting a peer, settling conflict, or owning a mistake. Show you addressed it directly and respectfully, protected the relationship and the patient, and what you learned." }
+        {q:"Describe a hard conversation you had with a peer or team member.",type:"Behavioral",hint:"Correcting a peer, settling conflict, or owning a mistake. Show you addressed it directly and respectfully, protected the relationship and the patient, and what you learned." },
+        {q:"Tell me about a patient who changed how you practice medicine.",type:"Behavioral",hint:"This is your moment worth retelling \u2014 the story your advocate repeats in the rank meeting. Keep it small, specific, and human: what happened, what you did, what it changed in you." },
+        {q:"What questions do you have for us about our program?",type:"Behavioral",hint:"Your questions reveal whether you picture yourself here. Ask something specific about residents, the patient population, or the city \u2014 genuine curiosity is the easiest yes a PD can give." },
+        {q:"Tell me about a setback in your training and what it taught you.",type:"Behavioral",hint:"Your gap or failed attempt was seen before you were invited \u2014 if it were disqualifying you would not be here. Own it briefly, show what changed, and finish forward-looking." }
     ],
     clinical: [
         {q:"A 65-year-old presents with chest pain. Walk me through your approach.",type:"Clinical",hint:"Systematic: history, risk factors, ECG first, troponins, differential (ACS, PE, dissection, etc). Show you can prioritise."},
@@ -3399,7 +3428,7 @@ function toggleHistory(idx) {
 // Data ported from Interview_tips_app-v02.html; rendering rewritten in v11 style.
 // localStorage keys kept identical to v02 ('knownFlashcards', 'bookmarkedScenarios')
 // so existing users keep their progress.
-const fcCategories = ["First Impressions", "Common Questions", "Behavioral & STAR", "Red Flags & Gaps", "About the Program", "Virtual Interview", "Professionalism & Etiquette", "After the Interview", "Leadership & Rank Meeting"];
+const fcCategories = ["First Impressions", "Common Questions", "Behavioral & STAR", "Red Flags & Gaps", "About the Program", "Virtual Interview", "Professionalism & Etiquette", "After the Interview", "Leadership & Rank Meeting", "What PDs Listen For"];
 const fcDeck = [
     {q:"What do PDs value most after the interview invite?", a:"Presence, teamwork, and whether they can work with you at 3am.", cat:"First Impressions"},
     {q:"How long does a PD spend on your personal statement?", a:"About 90 seconds. Be authentic.", cat:"First Impressions"},
@@ -3457,6 +3486,13 @@ const fcDeck = [
     {q:"What is the 'evidence line' in your application?", a:"A line in your experiences or personal statement with a number: how many students, how many months, what changed. If your leadership story is not written down, the second reader never sees it.", cat:"Leadership & Rank Meeting"},
     {q:"What is a 'quiet save' and how should you tell it?", a:"Catching an error, covering a gap, staying late, calming a difficult family \u2014 with no credit. Tell it without bitterness: character is what you do when there is no credit to collect, and reliability is what programs are really ranking.", cat:"Leadership & Rank Meeting"},
     {q:"As an IMG with no leadership title, how do you answer?", a:"Do not apologize for a role that was unavailable \u2014 titles are scarce and hierarchies rigid in many systems. PDs know the difference between an unavailable title and absent leadership. Tell the story of what you led without being chosen, in one honest sentence with a number.", cat:"Leadership & Rank Meeting"},
+    {q:"Once you are invited to interview, what are PDs really looking for?", a:"A reason to say yes. Your file was already judged worth a conversation before the invitation, so interview day is less about surviving scrutiny and more about giving faculty a positive reason to rank you. Adapted from a program director's post.", cat:"What PDs Listen For"},
+    {q:"Is pausing to think mid-answer a weakness?", a:"No \u2014 a brief pause sounds honest and thoughtful, while instant answers to hard questions can sound rehearsed. Careful doctors think before acting; interviewers read the pause the same way.", cat:"What PDs Listen For"},
+    {q:"How much should you worry about your gap, failed attempt, or score?", a:"Less than you think. The committee saw all of it before inviting you; if it were disqualifying, you would not be in the room. Explain briefly, show what changed, and move on instead of apologizing all hour.", cat:"What PDs Listen For"},
+    {q:"You gave one weak answer. Is your rank ruined?", a:"Almost never. One stumble rarely moves a rank; faculty remember the pattern across the whole hour and how you recovered. Steady yourself, finish warmly, and let the arc speak.", cat:"What PDs Listen For"},
+    {q:"What do your questions to the program reveal?", a:"Whether you can picture yourself there. Specific questions about residents, patients, or the city signal genuine curiosity and fit \u2014 and curiosity is the easiest yes a PD can give.", cat:"What PDs Listen For"},
+    {q:"What is 'the moment worth retelling'?", a:"One small, vivid moment \u2014 a patient, a decision, your real reason for the field \u2014 that your advocate can repeat in the rank meeting. Vague praise evaporates; a specific moment survives and gets fought for.", cat:"What PDs Listen For"},
+    {q:"What actually wins PDs over on interview day?", a:"Small, specific, human things. Most feared flaws are forgiven in the first five minutes. You do not need perfection \u2014 you need to give someone a reason to fight for you.", cat:"What PDs Listen For"},
 ];
 let fcIdx = 0;
 let fcKnown = [];
