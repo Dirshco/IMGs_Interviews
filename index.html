@@ -923,6 +923,11 @@
                     <p>Tough PD-style behavioral scenarios — bookmark the hard ones and drill them later</p>
                     <button class="btn" onclick="showSubscreen('scenarios')">Try Scenarios</button>
                 </div>
+                <div class="practice-card" style="border-left-color:#ec4899;">
+                    <h3>🏆 Program Director Insights</h3>
+                    <p>What faculty actually say about you in the rank meeting — leadership without a title, and the one sentence they repeat</p>
+                    <button class="btn" onclick="showSubscreen('pdinsights')">Read the Lesson</button>
+                </div>
             </div>
 
             <!-- ======== SPECIALTY SELECTION ======== -->
@@ -1355,6 +1360,30 @@
                 </div>
             </div>
 
+
+            <!-- ======== PROGRAM DIRECTOR INSIGHTS ======== -->
+            <div id="pdinsights" class="screen">
+                <button class="back-btn" onclick="showScreen('practice')">← Back to Practice</button>
+                <h3 style="margin-bottom:8px; color:#1e293b;">🏆 From a Program Director: What We Actually Say About You in the Rank Meeting</h3>
+                <p style="color:#475569; font-size:15px; line-height:1.6;">When faculty meet after interviews, we are not reviewing your CV line by line. We are building a rank list, and that conversation runs on memory. What gets repeated is a story — usually about someone who led when nobody asked them to. Here is how to make sure your story is the one that gets said.</p>
+                <div class="practice-card" style="border-left-color:#7c3aed;"><h3>1. 🧩 The Unassigned Job</h3><p>The candidate who started teaching the new third-years on the wards because nobody else was. No election, no title, no badge — just a gap they noticed and filled.</p><p><strong style="color:#7c3aed;">Leadership is noticing the gap before anyone hands you the job.</strong></p></div>
+<div class="practice-card" style="border-left-color:#ec4899;"><h3>2. 🧲 The Person Others Went To</h3><p>Did people seek you out? The classmate everyone texted before a shelf exam. The volunteer the coordinator called first when a shift fell apart. The colleague nurses asked for by name.</p><p><strong style="color:#ec4899;">Influence shows up in who comes looking for you.</strong></p></div>
+<div class="practice-card" style="border-left-color:#f59e0b;"><h3>3. 🔁 The Thing That Kept Running</h3><p>A study group, a tutoring schedule, a clinic workflow. What happened after you left? If it kept running, you built something. If it collapsed, you were the engine.</p><p><strong style="color:#f59e0b;">The best leaders build things that outlast them.</strong></p></div>
+<div class="practice-card" style="border-left-color:#06b6d4;"><h3>4. 💬 The Hard Conversation</h3><p>Correcting a peer, settling a conflict, giving feedback nobody wanted to give, or owning a mistake in front of the whole team. Titles are easy to list; discomfort handled well is rare.</p><p><strong style="color:#06b6d4;">Leadership is mostly the conversations other people avoid.</strong></p></div>
+<div class="practice-card" style="border-left-color:#10b981;"><h3>5. 🔢 The Evidence Line</h3><p>Applicants tell the story beautifully in the interview and never put it in the file. Give it a line in your experiences or personal statement — with a number: how many students, how many months, what changed.</p><p><strong style="color:#10b981;">If it is not written down, the second reader never sees it.</strong></p></div>
+<div class="practice-card" style="border-left-color:#6366f1;"><h3>6. 🤫 The Quiet Save</h3><p>Catching the error, covering the gap, staying late, calming a difficult family member — with no credit and no audience. Describe that moment without bitterness and we hear reliability, which is what we are really ranking.</p><p><strong style="color:#6366f1;">Character is what you do when there is no credit to collect.</strong></p></div>
+<div class="practice-card" style="border-left-color:#ef4444;"><h3>7. 🗣️ The Sentence We Repeat</h3><p>Nobody says “she was class vice president.” Someone says “she's the one who built the peer teaching sessions.” Specifics get repeated; titles get skimmed.</p><p><strong style="color:#ef4444;">Give us one honest sentence we can say about you when you are not in the room.</strong></p></div>
+
+                <div class="practice-card" style="border-left-color:#7c3aed; background:linear-gradient(135deg,#faf5ff,#fdf2f8);">
+                    <h3>🎓 Especially for IMGs</h3>
+                    <p>Stop apologizing for the leadership role you never held — especially where titles were scarce or hierarchies rigid. We know the difference between a title that was unavailable and leadership that was absent. A title tells me someone chose you once. A story tells me what you do when no one is choosing.</p>
+                    <p>Your file is where leadership is <strong>claimed</strong>. Your interview is where it is <strong>proven</strong>. The rank meeting is where it is <strong>repeated</strong> — but only if you gave us the sentence to repeat.</p>
+                    <p><strong>Prepare your answer: What did you lead without a title, and how would you describe it in one honest sentence?</strong></p>
+                    <button class="btn" onclick="startSession('behavioral')">Practice It Out Loud 🎙️</button>
+                    <button class="btn btn-secondary" onclick="showSubscreen('flashcards')">Review the Flashcards 🃏</button>
+                </div>
+            </div>
+
             <!-- ======== SETTINGS ======== -->
             <div id="settings" class="screen">
                 <h3 style="margin-bottom:18px; color:#1e293b;">⚙️ Settings</h3>
@@ -1567,7 +1596,10 @@ const QDB = {
         {q:"Describe a time when you had to adapt quickly to a major change.",type:"Behavioral",hint:"Could be COVID, system change, new team. Show flexibility and positive framing."},
         {q:"Tell me about a time you had to advocate for a patient.",type:"Behavioral",hint:"Show patient-centred values. Describe the barrier, your action, and the outcome."},
         {q:"Describe a time you worked with a patient from a different cultural background.",type:"Behavioral",hint:"Cultural humility. Use of interpreters. Adapting communication. Non-judgmental approach."},
-        {q:"Tell me about a time you had to handle multiple urgent priorities at once.",type:"Behavioral",hint:"Show triage thinking, calm under pressure, communication with team, and outcome."}
+        {q:"Tell me about a time you had to handle multiple urgent priorities at once.",type:"Behavioral",hint:"Show triage thinking, calm under pressure, communication with team, and outcome."},
+        {q:"Tell me about a time you led without a title.",type:"Behavioral",hint:"The rank-meeting question. Pick an unassigned job you filled, use STAR, add a number (how many people, how long, what changed), and end with the one honest sentence faculty can repeat about you." },
+        {q:"Tell me about something you built that kept running after you left.",type:"Behavioral",hint:"A study group, tutoring schedule, or workflow. Show you built a system, not just effort: how you organized it, who took over, and evidence it outlasted you." },
+        {q:"Describe a hard conversation you had with a peer or team member.",type:"Behavioral",hint:"Correcting a peer, settling conflict, or owning a mistake. Show you addressed it directly and respectfully, protected the relationship and the patient, and what you learned." }
     ],
     clinical: [
         {q:"A 65-year-old presents with chest pain. Walk me through your approach.",type:"Clinical",hint:"Systematic: history, risk factors, ECG first, troponins, differential (ACS, PE, dissection, etc). Show you can prioritise."},
@@ -3367,7 +3399,7 @@ function toggleHistory(idx) {
 // Data ported from Interview_tips_app-v02.html; rendering rewritten in v11 style.
 // localStorage keys kept identical to v02 ('knownFlashcards', 'bookmarkedScenarios')
 // so existing users keep their progress.
-const fcCategories = ["First Impressions", "Common Questions", "Behavioral & STAR", "Red Flags & Gaps", "About the Program", "Virtual Interview", "Professionalism & Etiquette", "After the Interview"];
+const fcCategories = ["First Impressions", "Common Questions", "Behavioral & STAR", "Red Flags & Gaps", "About the Program", "Virtual Interview", "Professionalism & Etiquette", "After the Interview", "Leadership & Rank Meeting"];
 const fcDeck = [
     {q:"What do PDs value most after the interview invite?", a:"Presence, teamwork, and whether they can work with you at 3am.", cat:"First Impressions"},
     {q:"How long does a PD spend on your personal statement?", a:"About 90 seconds. Be authentic.", cat:"First Impressions"},
@@ -3416,7 +3448,15 @@ const fcDeck = [
     {q:"Can a program ask you where you plan to rank them?", a:"No. Under NRMP rules, programs may not ask applicants to reveal their ranking intentions, and you cannot be required to disclose them. If it comes up, answer gracefully and vaguely: 'I am very impressed with your program and will be ranking my choices carefully.' Knowing the rule keeps you calm instead of feeling cornered.", cat:"After the Interview"},
     {q:"Should you tell a program 'I will rank you number one'?", a:"Only if it is completely true — and never to more than one program. Such statements are not binding, and programs know some applicants say them loosely, so the words carry limited weight; but being caught saying it to several programs destroys trust. A sincere expression of strong interest is safer and more professional than a promise.", cat:"After the Interview"},
     {q:"How do letters of intent work, and should you send one?", a:"A single, sincere letter to your genuine top choice late in the season — stating that you will rank them first, and why — is acceptable and occasionally helps. Send it to one program only, keep it brief and professional, and do not expect a reply or a commitment in return. Sending 'intent' letters to multiple programs is exactly the behavior that makes PDs discount all of them.", cat:"After the Interview"},
-    {q:"How should you build your rank order list when the season ends?", a:"Rank programs in your true order of preference — where you most want to train, first — not in the order you think they will rank you. The Match algorithm is designed to work in the applicant's favor when you rank honestly. And do not leave off any program you would accept; going unmatched is far worse than matching at your fifth choice.", cat:"After the Interview"}
+    {q:"How should you build your rank order list when the season ends?", a:"Rank programs in your true order of preference — where you most want to train, first — not in the order you think they will rank you. The Match algorithm is designed to work in the applicant's favor when you rank honestly. And do not leave off any program you would accept; going unmatched is far worse than matching at your fifth choice.", cat:"After the Interview"},
+    {q:"What actually gets repeated in the rank meeting?", a:"A story \u2014 usually about someone who led when nobody asked them to. Faculty build the rank list from memory, and specifics get repeated while titles get skimmed. Give them one honest sentence they can say about you when you are not in the room.", cat:"Leadership & Rank Meeting"},
+    {q:"What is 'the unassigned job' and why do PDs love it?", a:"Noticing a gap and filling it without being asked \u2014 like teaching new third-years because nobody else was. No election, no title, no badge. Leadership is noticing the gap before anyone hands you the job.", cat:"Leadership & Rank Meeting"},
+    {q:"How do you prove influence without a title?", a:"Show that people sought you out: the classmate everyone texted before a shelf exam, the volunteer the coordinator called first, the colleague nurses asked for by name. Influence shows up in who comes looking for you.", cat:"Leadership & Rank Meeting"},
+    {q:"What question tests whether you built something real?", a:"What happened after you left? If your study group, tutoring schedule, or clinic workflow kept running, you built something. If it collapsed, you were the engine. The best leaders build things that outlast them.", cat:"Leadership & Rank Meeting"},
+    {q:"Why do PDs ask about hard conversations?", a:"Correcting a peer, settling a conflict, or owning a mistake in front of the team is rare and memorable. Leadership is mostly the conversations other people avoid \u2014 handled well, it signals maturity and trustworthiness.", cat:"Leadership & Rank Meeting"},
+    {q:"What is the 'evidence line' in your application?", a:"A line in your experiences or personal statement with a number: how many students, how many months, what changed. If your leadership story is not written down, the second reader never sees it.", cat:"Leadership & Rank Meeting"},
+    {q:"What is a 'quiet save' and how should you tell it?", a:"Catching an error, covering a gap, staying late, calming a difficult family \u2014 with no credit. Tell it without bitterness: character is what you do when there is no credit to collect, and reliability is what programs are really ranking.", cat:"Leadership & Rank Meeting"},
+    {q:"As an IMG with no leadership title, how do you answer?", a:"Do not apologize for a role that was unavailable \u2014 titles are scarce and hierarchies rigid in many systems. PDs know the difference between an unavailable title and absent leadership. Tell the story of what you led without being chosen, in one honest sentence with a number.", cat:"Leadership & Rank Meeting"},
 ];
 let fcIdx = 0;
 let fcKnown = [];
