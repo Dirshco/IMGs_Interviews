@@ -14,7 +14,19 @@ supported by TGRF (Telegeriatric Research Fellowship) & the Combined Research Fo
 | `no_ai.html` | Free / offline tier — the full practice experience with **no AI and no API key required**: mock-interview mode, speech recognition, and progress stats. |
 | `video.html` | "AI Behavioral Coach" — camera-based practice using MediaPipe face tracking for nonverbal / behavioral feedback. |
 | `enhanced_video.html` | Enhanced variant of the video coach page. |
-| `archive/` | Superseded versions and experiments kept for reference (see below). Not part of the live app. |
+
+## Accounts, tiers & backend (new, not yet deployed)
+
+`server/app.js` is a dependency-free Node backend (BrainTrain-style): email/password
+accounts, SQLite database (users, sessions, saved progress/history, AI usage),
+free + paid tiers with Stripe Checkout subscriptions and signed webhooks, a
+tier-gated AI proxy (Anthropic key server-side only — no user key needed), and
+aggregate-only, privacy-respecting analytics. Tiers: Guest 2 AI/day, Free account
+5/day, Starter 30/day, Premium 150/day (pricing proposed in DEPLOYMENT.md, pending
+approval). The frontend uses it once `PROXY_URL` in index.html is set to the deployed
+API URL; until then the app behaves as before (bring-your-own-key fallback).
+See DEPLOYMENT.md for setup and approvals. Old versions were moved out of the
+publishable tree (archive/ and .bak files are no longer in this repo).
 
 ## AI feedback & API key
 
@@ -25,20 +37,7 @@ into Settings, and it is stored only in that browser's `localStorage`.
 There is no backend and no shared key. If you don't have a key, use
 `no_ai.html` instead — everything except AI scoring works there.
 
-## archive/
 
-Earlier iterations and one-off experiments, preserved for history:
-
-- `index0.html`, `index2.html`, `index3.html` — near-duplicate snapshots of the v11 flagship
-- `index_video.html` — earlier variant of the video coach page
-- `Interview_tips_app-v01.html`, `Interview_tips_app-v02.html` — "PD Insider Pro" line
-  (v02's flashcards & scenarios now live inside `index.html`)
-- `Interview tips from PD.html`, `Interview tips from PD2.html` — earliest PD-tips pages
-- `deepseek_html_*.html`, `deepseek_css_*.css`, `Qwen_html_*.textClipping` — Play-store
-  listing / feature-graphic experiments, plus the generated images
-  (`pd-insider-pro-feature-1600x900.png`, `img.jpg`, `1779186470244.jpeg`)
-- `Donor Dashboard _ SAPA.html` — unrelated dashboard, kept for reference
-- `list.html` — old file listing page
 
 ## Notes
 

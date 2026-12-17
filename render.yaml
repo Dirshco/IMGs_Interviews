@@ -1,0 +1,33 @@
+# Render Blueprint — IMG Interview Prep API on the FREE tier (Nadir chose free first, Dec 16, 2026).
+# Free web service: sleeps after ~15 min idle, first request then takes ~30-60s (cold start).
+# Database is Neon Postgres (free), NOT Render disk — data survives sleep/redeploy.
+# Secrets are sync:false — Nadir enters them himself in the Render dashboard.
+services:
+  - type: web
+    name: img-interview-prep-api
+    runtime: node
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: node server/app.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ALLOWED_ORIGIN
+        value: https://dirshco.github.io
+      - key: PUBLIC_APP_URL
+        value: https://dirshco.github.io/IMGs_Interviews/
+      - key: ANTHROPIC_MODEL
+        value: claude-haiku-4-5-20251001
+      - key: DATABASE_URL
+        sync: false # Neon connection string — Nadir pastes in dashboard
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PRICE_STARTER
+        sync: false
+      - key: STRIPE_PRICE_PREMIUM
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

@@ -826,7 +826,42 @@
             line-height: 1;
             padding: 2px 4px;
         }
-    </style>
+    
+    /* ====== Friendly colorful theme (Dec 2026) ====== */
+    body { background: linear-gradient(160deg,#eef2ff 0%,#fdf2f8 55%,#ecfeff 100%); }
+    .app-header, header { background: linear-gradient(120deg,#4f46e5,#9333ea 55%,#ec4899) !important; }
+    .practice-card { border-radius:16px; box-shadow:0 4px 18px rgba(79,70,229,.10); border-top:4px solid #818cf8; }
+    .practice-card:nth-of-type(3n+2){ border-top-color:#f472b6; }
+    .practice-card:nth-of-type(3n){ border-top-color:#2dd4bf; }
+    .btn { border-radius:12px; min-height:44px; font-weight:700; }
+    .btn:not(.btn-secondary):not(.btn-danger){ background:linear-gradient(120deg,#4f46e5,#9333ea); color:#fff; border:none; }
+    .btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible {
+      outline:3px solid #f59e0b; outline-offset:2px; }
+    .nav-tab { min-height:48px; }
+    .nav-tab.active { color:#7c3aed; border-bottom:3px solid #ec4899; }
+    .onboarding-overlay { background:rgba(30,27,75,.55); backdrop-filter:blur(3px); }
+    .onboarding-card { border-radius:24px; padding:32px 26px; max-width:min(440px,92vw);
+      background:linear-gradient(170deg,#ffffff,#eef2ff); box-shadow:0 24px 60px rgba(76,29,149,.35); }
+    .onboarding-step-img { font-size:60px; }
+    .onboarding-title { font-size:23px; color:#312e81; }
+    .onboarding-text { font-size:15.5px; color:#334155; }
+    .onboarding-dot.active { background:#ec4899; }
+    .onboarding-skip { min-height:44px; color:#475569; }
+    .tier-table { width:100%; border-collapse:collapse; font-size:14px; margin:6px 0 4px; }
+    .tier-table td,.tier-table th{ padding:7px 6px; border-bottom:1px solid #e0e7ff; text-align:left; }
+    .tier-table th{ color:#4338ca; }
+    @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+    @media (max-width:600px){ .onboarding-card{ padding:24px 18px; } .onboarding-title{ font-size:20px; } }
+
+    /* ====== Gamification ====== */
+    .xp-bar{height:16px;border-radius:999px;background:#e0e7ff;overflow:hidden}
+    .xp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ec4899,#9333ea);transition:width .6s ease}
+    .badge-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .badge-chip{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#f1f5f9;color:#94a3b8;border:2px dashed #cbd5e1}
+    .badge-chip.earned{background:linear-gradient(120deg,#fef3c7,#fce7f3);color:#831843;border:2px solid #f59e0b}
+    .challenge-card{background:linear-gradient(120deg,#4f46e5,#9333ea);color:#fff;border-radius:16px;padding:16px;margin-top:10px}
+    .challenge-card button{background:#fff;color:#6d28d9;border:none;border-radius:10px;padding:10px 16px;font-weight:800;min-height:44px;cursor:pointer}
+</style>
 </head>
 <body >
     <div class="app-container">
@@ -1106,6 +1141,48 @@
                         <div class="progress-bar"><div class="progress-fill" id="readinessFill" style="width:0%"></div></div>
                     </div>
                     <p id="readinessMsg" style="font-size:13px; color:#64748b; margin:0;">Complete practice sessions to build your readiness score.</p>
+                </div>
+                <div class="practice-card" id="gamificationCard" style="border-top-color:#f59e0b;">
+                    <h3>🏆 Your Journey</h3>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
+                      <strong id="levelLabel" style="font-size:18px;color:#6d28d9;">Level 1 · Rising Star</strong>
+                      <span id="streakLabel" style="font-weight:800;color:#ea580c;">🔥 0-day streak</span>
+                    </div>
+                    <div class="xp-bar" role="progressbar" aria-label="Experience points progress" style="margin:10px 0 6px;">
+                      <div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+                    <p id="xpLabel" style="font-size:13px;color:#475569;margin:0;">0 XP — answer a question to earn your first points!</p>
+                    <div class="challenge-card">
+                      <strong>🎯 Daily Challenge</strong>
+                      <p id="dailyChallengeText" style="margin:6px 0 10px;font-size:14px;"></p>
+                      <button onclick="startDailyChallenge()">Start challenge (+25 XP)</button>
+                    </div>
+                    <h4 style="margin:16px 0 4px;">Badges</h4>
+                    <div class="badge-grid" id="badgeGrid"></div>
+                </div>
+                <div class="practice-card" id="teamCard" style="border-top-color:#2dd4bf;">
+                    <h3>👥 Study Team</h3>
+                    <p style="font-size:14px;color:#475569;">Practice together: form a team or study pair, share streaks, climb the leaderboard, and give each other feedback. You control whether your progress is shared.</p>
+                    <div id="teamStatus" style="font-size:14px;margin-bottom:10px;">Log in (Settings) to create or join a team.</div>
+                    <input type="text" id="teamName" placeholder="Team name (e.g. Mint 3 Interview Squad)" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;background:#f8fafc;margin-bottom:8px;" />
+                    <div class="btn-row">
+                      <button class="btn btn-secondary" style="font-size:13px;padding:9px;" onclick="teamCreate()">Create team</button>
+                    </div>
+                    <input type="text" id="teamCode" placeholder="Invite code from a teammate" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;background:#f8fafc;margin:10px 0 8px;" />
+                    <div class="btn-row">
+                      <button class="btn btn-secondary" style="font-size:13px;padding:9px;" onclick="teamJoin()">Join with code</button>
+                      <button class="btn btn-secondary" style="font-size:13px;padding:9px;" onclick="teamLoad()">Refresh leaderboard</button>
+                    </div>
+                    <div id="teamBoard" style="margin-top:12px;"></div>
+                    <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;">
+                      <input type="checkbox" id="teamShareToggle" checked onchange="teamPrivacy(this.checked)" />
+                      Share my XP &amp; streak with my team</label>
+                    <h4 style="margin:16px 0 6px;">Partner feedback</h4>
+                    <textarea id="teamFeedbackText" rows="3" placeholder="Share a question, or feedback on a teammate's answer…"
+                      style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;background:#f8fafc;"></textarea>
+                    <div class="btn-row" style="margin-top:8px;">
+                      <button class="btn btn-success" style="font-size:13px;padding:9px;" onclick="teamSendFeedback()">Send to team (+10 XP)</button>
+                    </div>
+                    <div id="teamFeedbackList" style="margin-top:10px;font-size:13px;"></div>
                 </div>
 
                 <div class="feedback-section">
@@ -1392,8 +1469,8 @@
                 </div>
 
                 <div class="practice-card" style="border-left-color:#7c3aed;">
-                    <h3>🔑 API Key</h3>
-                    <p>Enter your <strong>Anthropic API key</strong> to enable AI feedback. Get one free at <strong>console.anthropic.com</strong></p>
+                    <h3>🔑 AI Feedback</h3>
+                    <p>AI feedback is included free (daily limit applies). Optionally, enter your own <strong>Anthropic API key</strong> for unlimited use via your own account.</p>
                     <div style="position:relative;margin-bottom:10px;">
                         <input type="password"  id="apiKeyInput"
                             placeholder=""
@@ -1408,6 +1485,23 @@
                     <p style="font-size:11px;color:#94a3b8;margin:10px 0 0;">Key is stored only in your browser's local storage and never sent anywhere except Anthropic.</p>
                 </div>
 
+
+                
+                <div class="practice-card" style="border-left-color:#f59e0b;">
+                    <h3>👤 Account &amp; Plans</h3>
+                    <p id="accountStatus">Free account: 5 AI analyses/day + progress saved to your account. Starter $9.99/mo: 30/day. Premium $19.99/mo: 150/day.</p>
+                    <input type="email" id="accountEmail" placeholder="Email" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;background:#f8fafc;margin-bottom:8px;" />
+                    <input type="password" id="accountPassword" placeholder="Password (8+ characters)" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;background:#f8fafc;margin-bottom:10px;" />
+                    <div class="btn-row">
+                      <button class="btn btn-secondary" style="font-size:13px;padding:9px;" onclick="accountAction('register')">Create free account</button>
+                      <button class="btn btn-secondary" style="font-size:13px;padding:9px;" onclick="accountAction('login')">Log in</button>
+                      <button class="btn btn-secondary" style="font-size:13px;padding:9px;" onclick="accountLogout()">Log out</button>
+                    </div>
+                    <div class="btn-row" style="margin-top:8px;">
+                      <button class="btn btn-success" style="font-size:13px;padding:9px;" onclick="startUpgrade('starter')">Upgrade Starter $9.99/mo</button>
+                      <button class="btn btn-success" style="font-size:13px;padding:9px;" onclick="startUpgrade('premium')">Upgrade Premium $19.99/mo</button>
+                    </div>
+                </div>
 
                 <!-- ======== start 2 links ======== -->
 <div id="video_no_ai" class="practice-card">
@@ -1671,6 +1765,12 @@ window.addEventListener('beforeunload', function() {
 document.addEventListener('DOMContentLoaded', () => {
     loadPersisted();
     loadApiKeyUI();
+    track('page_view');
+    renderGame();
+    teamLoad();
+    (function(){ var c=new URLSearchParams(location.search).get('team');
+      if (c) { document.getElementById('teamCode').value=c;
+        showToast('Team invite detected — log in, then tap Join with code'); } })();
     loadSessionLog();
     buildWaveform();
     buildRoadmap();
@@ -2014,7 +2114,7 @@ function allStepsDone() {
 async function analyseAnswer() {
     const answer = document.getElementById('transcriptBox').value.trim();
     if (!answer || answer.length < 20) return;
-    if (!getApiKey()) {
+    if (!aiAvailable()) {
         showToast('Please add your API key in Settings first');
         showScreen('settings', null);
         document.querySelectorAll('.nav-tab')[3].classList.add('active');
@@ -2074,32 +2174,11 @@ async function analyseAnswer() {
                     'Candidate answer: ' + currentAnswer;
 
     try {
-        const res = await fetch('https://api.anthropic.com/v1/messages', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'x-api-key': getApiKey(),
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-            },
-            body: JSON.stringify({
-                model: 'claude-haiku-4-5-20251001',
-                max_tokens: 1200,
-                system: systemPrompt,
-                messages: [{role: 'user', content: userMsg}]
-            })
-        });
-
-        if (!res.ok) {
-            const errJson = await res.json().catch(()=>({}));
-            throw new Error((errJson.error && errJson.error.message) || 'HTTP ' + res.status);
-        }
-
-        const data = await res.json();
+        track('analyse_start');
+        const rawText = (await callAI(systemPrompt, userMsg, 1200)).trim();
+        track('analyse_success');
         activateStep(5);
         await delay(500);
-
-        const rawText = (data.content || []).map(c => c.text || '').join('').trim();
 
         // Robust JSON extraction — strip any wrapping fences or stray text
         let jsonStr = rawText;
@@ -2132,6 +2211,9 @@ async function analyseAnswer() {
         const avgRounded = parseFloat(avg.toFixed(1));
 
         progressData.questions++;
+        (function(){ const g=gameState(); g.answers++; g.bestScore=Math.max(g.bestScore, avgRounded);
+          localStorage.setItem('imgPrepGamification', JSON.stringify(g)); })();
+        awardXP(20 + Math.round(avgRounded*2), 'Answer analysed');
         progressData.scores.push(avgRounded);
         if (progressData.scores.length > 50) progressData.scores = progressData.scores.slice(-50);
         savePersisted();
@@ -2601,7 +2683,7 @@ function clearSettingsRec() {
 async function analyseSettingsRec() {
     const text = document.getElementById('settingsTranscript').value.trim();
     if (!text || text.length < 20) return;
-    if (!getApiKey()) { showToast('⚠️ Please enter your API key above first'); document.getElementById('apiKeyInput').focus(); return; }
+    if (!aiAvailable()) { showToast('⚠️ Please enter your API key above first'); document.getElementById('apiKeyInput').focus(); return; }
 
     stopSettingsRec();
 
@@ -2666,26 +2748,7 @@ async function analyseSettingsRec() {
     activateSStep(3);
 
     try {
-        const res = await fetch('https://api.anthropic.com/v1/messages', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'x-api-key': getApiKey(),
-                'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-            },
-            body: JSON.stringify({
-                model: 'claude-haiku-4-5-20251001',
-                max_tokens: 800,
-                system: sys,
-                messages: [{ role: 'user', content: user }]
-            })
-        });
-        if (!res.ok) {
-            const errJson = await res.json().catch(()=>({}));
-            throw new Error((errJson.error && errJson.error.message) || 'HTTP ' + res.status);
-        }
-        const data = await res.json();
+        const rawSt0 = await callAI(sys, user, 800);
         activateSStep(4);
         await delay(500);
 
@@ -2698,7 +2761,7 @@ async function analyseSettingsRec() {
         }
 
         await delay(400);
-        const rawSt = (data.content || []).map(c => c.text || '').join('').trim();
+        const rawSt = rawSt0.trim();
         let jsonSt = rawSt;
         const fenceSt = rawSt.match(/```(?:json)?[\s\S]*?```/);
         if (fenceSt) {
@@ -2751,6 +2814,238 @@ function renderSettingsFeedback(r) {
     document.getElementById('settingsAnalyseBtn').disabled = false;
     setTimeout(() => document.getElementById('settingsFeedbackResult').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
     showToast('Analysis complete ✓');
+}
+
+
+// ==================== PROXY / ANALYTICS CONFIG ====================
+// Set PROXY_URL to the deployed proxy (e.g. https://img-interview-proxy.onrender.com)
+// AFTER Nadir approves deployment. Empty = current behaviour (bring-your-own-key).
+const PROXY_URL = '';
+function track(eventName) {
+  // Privacy-respecting aggregate analytics: event name only, no personal data,
+  // no answer text, honours Do Not Track. No-op until proxy is deployed.
+  try {
+    if (!PROXY_URL || navigator.doNotTrack === '1') return;
+    fetch(PROXY_URL + '/api/event', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({event:eventName}), keepalive:true }).catch(function(){});
+  } catch(e) {}
+}
+function getAccessToken(){ return localStorage.getItem('imgPrepAccessToken') || ''; }
+function aiAvailable(){ return !!PROXY_URL || !!getApiKey(); }
+// Unified AI call: proxy first (no user key needed), BYOK direct as fallback.
+// Returns the model's raw text.
+async function callAI(systemPrompt, userMsg, maxTokens) {
+  if (PROXY_URL) {
+    const headers = {'Content-Type':'application/json'};
+    if (localStorage.getItem('imgPrepAuthToken')) headers['Authorization'] = 'Bearer ' + localStorage.getItem('imgPrepAuthToken');
+    const res = await fetch(PROXY_URL + '/api/analyse', { method:'POST', headers:headers,
+      body: JSON.stringify({system:systemPrompt, user:userMsg, max_tokens:maxTokens}) });
+    const data = await res.json().catch(function(){ return {}; });
+    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    if (typeof data.remaining === 'number') showToast('AI analyses left today: ' + data.remaining);
+    return data.text || '';
+  }
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':getApiKey(),
+      'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body: JSON.stringify({model:'claude-haiku-4-5-20251001', max_tokens:maxTokens,
+      system:systemPrompt, messages:[{role:'user', content:userMsg}]})
+  });
+  if (!res.ok) { const e = await res.json().catch(function(){return {};});
+    throw new Error((e.error && e.error.message) || 'HTTP ' + res.status); }
+  const data = await res.json();
+  return (data.content || []).map(function(c){ return c.text || ''; }).join('');
+}
+async function startUpgrade(plan) {
+  track('upgrade_click');
+  if (!PROXY_URL) { showToast('Paid plan coming soon'); return; }
+  try {
+    const res = await fetch(PROXY_URL + '/api/checkout', {method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem('imgPrepAuthToken')||'')},
+      body: JSON.stringify({plan: plan || 'starter'})});
+    const data = await res.json().catch(function(){return {};});
+    if (data.url) window.location.href = data.url;
+    else showToast(data.error || 'Checkout unavailable');
+  } catch(e) { showToast('Checkout unavailable'); }
+}
+
+
+async function accountAction(kind) {
+  if (!PROXY_URL) { showToast('Accounts coming soon'); return; }
+  const email = document.getElementById('accountEmail').value.trim();
+  const password = document.getElementById('accountPassword').value;
+  try {
+    const res = await fetch(PROXY_URL + '/api/auth/' + kind, {method:'POST',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:email, password:password})});
+    const data = await res.json().catch(function(){return {};});
+    if (!res.ok) { showToast(data.error || 'Failed'); return; }
+    localStorage.setItem('imgPrepAuthToken', data.token);
+    localStorage.setItem('imgPrepUser', JSON.stringify(data.user));
+    document.getElementById('accountStatus').textContent =
+      'Logged in as ' + data.user.email + ' — ' + data.user.plan + ' plan (' + data.user.dailyLimit + ' AI/day)';
+    track('signup'); syncPull();
+  } catch(e) { showToast('Connection failed'); }
+}
+function accountLogout(){ localStorage.removeItem('imgPrepAuthToken'); localStorage.removeItem('imgPrepUser');
+  document.getElementById('accountStatus').textContent='Not logged in (guest: 2 AI/day).'; }
+// Database sync: snapshot of local progress/history keys <-> server user_data.
+const SYNC_KEYS = ['imgPrepHistory','imgPrepProgress','imgPrepFlashcards','imgPrepBookmarks','imgPrepGamification','knownFlashcards'];
+async function syncPush(){
+  if (!PROXY_URL || !localStorage.getItem('imgPrepAuthToken')) return;
+  const snap = {}; SYNC_KEYS.forEach(function(k){ snap[k]=localStorage.getItem(k); });
+  fetch(PROXY_URL + '/api/data', {method:'PUT',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+localStorage.getItem('imgPrepAuthToken')},
+    body: JSON.stringify({progress:snap, history:null})}).catch(function(){});
+}
+async function syncPull(){
+  if (!PROXY_URL || !localStorage.getItem('imgPrepAuthToken')) return;
+  try { const res = await fetch(PROXY_URL + '/api/data',
+      {headers:{'Authorization':'Bearer '+localStorage.getItem('imgPrepAuthToken')}});
+    const data = await res.json();
+    if (data.progress) SYNC_KEYS.forEach(function(k){
+      if (data.progress[k] && !localStorage.getItem(k)) localStorage.setItem(k, data.progress[k]); });
+  } catch(e) {}
+}
+
+
+// ==================== GAMIFICATION ====================
+// XP/levels/streaks/badges/challenges. Stored in localStorage; synced to the
+// account database via SYNC_KEYS when logged in (local fallback for guests).
+const LEVELS = [[0,'Rising Star'],[100,'Confident Candidate'],[300,'Interview Pro'],
+  [700,'PD Favorite'],[1500,'Match Ready'],[3000,'Interview Champion']];
+const BADGES = [
+  {id:'first', icon:'🌱', name:'First Answer', test:g=>g.answers>=1},
+  {id:'five', icon:'💪', name:'5 Answers', test:g=>g.answers>=5},
+  {id:'twentyfive', icon:'🚀', name:'25 Answers', test:g=>g.answers>=25},
+  {id:'streak3', icon:'🔥', name:'3-Day Streak', test:g=>g.bestStreak>=3},
+  {id:'streak7', icon:'🌋', name:'7-Day Streak', test:g=>g.bestStreak>=7},
+  {id:'cards10', icon:'🃏', name:'10 Flashcards', test:g=>g.cards>=10},
+  {id:'star', icon:'⭐', name:'Star Answer (8+)', test:g=>g.bestScore>=8},
+  {id:'challenge', icon:'🎯', name:'Challenge Done', test:g=>g.challenges>=1},
+  {id:'xp500', icon:'👑', name:'500 XP', test:g=>g.xp>=500}
+];
+const DAILY_CHALLENGES = [
+  'Answer one Behavioral question using the STAR method.',
+  'Answer a Red Flag question honestly and positively.',
+  'Practice your "Tell me about yourself" in under 2 minutes.',
+  'Answer one question from your specialty.',
+  'Do 5 flashcards, then answer one question out loud.',
+  'Answer a Clinical Scenario question.',
+  'Re-answer your lowest-scored question and beat your score.'];
+function gameState(){
+  try { return Object.assign({xp:0,answers:0,cards:0,challenges:0,bestScore:0,
+    streak:0,bestStreak:0,lastDay:'',challengeDay:'',badges:[]},
+    JSON.parse(localStorage.getItem('imgPrepGamification')||'{}')); }
+  catch(e){ return {xp:0,answers:0,cards:0,challenges:0,bestScore:0,streak:0,bestStreak:0,lastDay:'',challengeDay:'',badges:[]}; }
+}
+function saveGame(g){ localStorage.setItem('imgPrepGamification', JSON.stringify(g)); renderGame(g); syncPush(); }
+function levelFor(xp){ let cur=LEVELS[0], next=null;
+  for (let i=0;i<LEVELS.length;i++){ if (xp>=LEVELS[i][0]) cur=LEVELS[i]; else { next=LEVELS[i]; break; } }
+  return {level:LEVELS.indexOf(cur)+1, title:cur[1], floor:cur[0], next:next}; }
+function awardXP(points, why){
+  const g = gameState(); const before = levelFor(g.xp).level;
+  g.xp += points;
+  const todayStr = new Date().toISOString().slice(0,10);
+  if (g.lastDay !== todayStr) {
+    const yesterday = new Date(Date.now()-864e5).toISOString().slice(0,10);
+    g.streak = (g.lastDay === yesterday) ? g.streak+1 : 1;
+    g.lastDay = todayStr; g.bestStreak = Math.max(g.bestStreak, g.streak);
+  }
+  BADGES.forEach(b=>{ if (!g.badges.includes(b.id) && b.test(g)) {
+    g.badges.push(b.id); showToast('🏅 Badge earned: ' + b.icon + ' ' + b.name); } });
+  saveGame(g);
+  showToast('+' + points + ' XP — ' + why);
+  if (levelFor(g.xp).level > before) showToast('🎉 Level up! You are now ' + levelFor(g.xp).title);
+  return g;
+}
+function renderGame(g){
+  g = g || gameState();
+  const lv = levelFor(g.xp);
+  const el = id => document.getElementById(id);
+  if (!el('levelLabel')) return;
+  el('levelLabel').textContent = 'Level ' + lv.level + ' · ' + lv.title;
+  el('streakLabel').textContent = '🔥 ' + g.streak + '-day streak';
+  const pct = lv.next ? Math.round(100*(g.xp-lv.floor)/(lv.next[0]-lv.floor)) : 100;
+  el('xpFill').style.width = pct + '%';
+  el('xpLabel').textContent = g.xp + ' XP' + (lv.next ?
+    ' — ' + (lv.next[0]-g.xp) + ' XP to Level ' + (lv.level+1) + ' (' + lv.next[1] + ')' : ' — top level! 👑');
+  const dayIdx = Math.floor(Date.now()/864e5) % DAILY_CHALLENGES.length;
+  el('dailyChallengeText').textContent = DAILY_CHALLENGES[dayIdx] +
+    (g.challengeDay === new Date().toISOString().slice(0,10) ? ' ✅ Done today!' : '');
+  el('badgeGrid').innerHTML = BADGES.map(b =>
+    '<span class="badge-chip' + (g.badges.includes(b.id)?' earned':'') + '">' + b.icon + ' ' + b.name + '</span>').join('');
+  const st = el('streak'); if (st) st.textContent = g.streak;
+}
+function startDailyChallenge(){
+  const g = gameState(); const todayStr = new Date().toISOString().slice(0,10);
+  if (g.challengeDay === todayStr) { showToast('Daily challenge already done — come back tomorrow! 🌅'); return; }
+  g.challengeDay = todayStr; g.challenges++; saveGame(g);
+  awardXP(25, 'Daily challenge started — now answer a question!');
+  showScreen('practice', null);
+}
+
+
+// ==================== TEAMS ====================
+function teamHeaders(){ return {'Content-Type':'application/json',
+  'Authorization':'Bearer '+(localStorage.getItem('imgPrepAuthToken')||'')}; }
+function currentTeamId(){ return localStorage.getItem('imgPrepTeamId'); }
+async function teamCreate(){
+  if (!PROXY_URL) { showToast('Teams coming soon — log in after launch'); return; }
+  const res = await fetch(PROXY_URL+'/api/teams',{method:'POST',headers:teamHeaders(),
+    body:JSON.stringify({name:document.getElementById('teamName').value})});
+  const d = await res.json().catch(function(){return {};});
+  if (!res.ok) { showToast(d.error||'Could not create team'); return; }
+  localStorage.setItem('imgPrepTeamId', d.team.id);
+  document.getElementById('teamStatus').innerHTML =
+    '🎉 Team <strong>'+d.team.name+'</strong> created! Invite code: <strong>'+d.team.code+
+    '</strong><br>Invite link: '+d.team.inviteLink;
+  teamLoad();
+}
+async function teamJoin(){
+  if (!PROXY_URL) { showToast('Teams coming soon'); return; }
+  const res = await fetch(PROXY_URL+'/api/teams/join',{method:'POST',headers:teamHeaders(),
+    body:JSON.stringify({code:document.getElementById('teamCode').value})});
+  const d = await res.json().catch(function(){return {};});
+  if (!res.ok) { showToast(d.error||'Could not join'); return; }
+  localStorage.setItem('imgPrepTeamId', d.team.id);
+  showToast('Welcome to '+d.team.name+'! 👥'); teamLoad();
+}
+async function teamLoad(){
+  if (!PROXY_URL || !currentTeamId()) return;
+  try {
+    const res = await fetch(PROXY_URL+'/api/teams/'+currentTeamId()+'/members',{headers:teamHeaders()});
+    const d = await res.json(); if (!res.ok) return;
+    document.getElementById('teamBoard').innerHTML =
+      '<strong>🏆 Leaderboard</strong> · Team XP: '+d.teamXp+
+      '<div class="xp-bar" style="margin:8px 0;"><div class="xp-fill" style="width:'+
+      Math.round(100*d.teamChallenge.progress/d.teamChallenge.goal)+'%"></div></div>'+
+      '<div style="font-size:13px;margin-bottom:8px;">'+d.teamChallenge.label+': '+d.teamChallenge.progress+'/'+d.teamChallenge.goal+'</div>'+
+      d.members.map(function(m,i){ return '<div style="display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px solid #e0e7ff;">'+
+        '<span>'+(i+1)+'. '+m.email+'</span><span>'+(m.xp===null?'🔒 private':
+        m.xp+' XP · 🔥'+m.streak+' · 🏅'+m.badges)+'</span></div>'; }).join('');
+    const fr = await fetch(PROXY_URL+'/api/teams/'+currentTeamId()+'/feedback',{headers:teamHeaders()});
+    const fd = await fr.json();
+    if (fd.feedback) document.getElementById('teamFeedbackList').innerHTML =
+      fd.feedback.slice(0,10).map(function(f){ return '<div style="padding:8px;background:#f8fafc;border-radius:10px;margin-bottom:6px;">'+
+        '<strong>'+f.from_email+':</strong> '+f.feedback+'</div>'; }).join('');
+  } catch(e) {}
+}
+async function teamPrivacy(share){
+  if (!PROXY_URL || !currentTeamId()) return;
+  await fetch(PROXY_URL+'/api/teams/'+currentTeamId()+'/privacy',{method:'POST',headers:teamHeaders(),
+    body:JSON.stringify({shareProgress:share})}).catch(function(){});
+  showToast(share?'Progress sharing on':'Progress sharing off 🔒'); teamLoad();
+}
+async function teamSendFeedback(){
+  if (!PROXY_URL || !currentTeamId()) { showToast('Join a team first'); return; }
+  const text = document.getElementById('teamFeedbackText').value.trim();
+  if (!text) return;
+  const res = await fetch(PROXY_URL+'/api/teams/'+currentTeamId()+'/feedback',{method:'POST',headers:teamHeaders(),
+    body:JSON.stringify({feedback:text})});
+  if (res.ok) { document.getElementById('teamFeedbackText').value='';
+    awardXP(10,'Helping a teammate'); teamLoad(); }
+  else showToast('Could not send feedback');
 }
 
 // ==================== API KEY ====================
@@ -2821,14 +3116,13 @@ function loadApiKeyUI() {
 // ====== start onboarding fxn
 
 const onboardingSteps = [
-    { title: "Welcome to IMG Interview Prep", text: "Practice US residency & fellowship interviews with a bank of 100+ questions and AI-powered feedback — all built from a program director's perspective.", icon: "👋" },
-    { title: "Pick a Question", text: "Browse the practice categories — Quick Practice, Specialty-Specific, Behavioral & STAR, Red Flag Questions, and Clinical Scenarios — and filter to drill exactly what you need.", icon: "📚" },
-    { title: "Answer Out Loud", text: "Record your answer by voice and watch it transcribed as you speak. If voice-to-text doesn't work, you can type your answer instead — and please allow microphone access when your browser asks.", icon: "🎙️" },
-    { title: "AI Feedback", text: "Get scored feedback on your clarity, confidence, and content. AI feedback uses your own Anthropic API key (add it in Settings) — everything else in the app works without one. No key? Practice with the free <a href=\"no_ai.html\">no-AI version</a> instead.", icon: "✨" },
-    { title: "PD Flashcards", text: "Flip through program-director insider Q&A cards. Mark each card as Known or Review and track your progress as you go.", icon: "🃏" },
-    { title: "Practice Scenarios", text: "Work through tough PD-style behavioral prompts using the STAR framework. Bookmark scenarios with a ★ and drill your starred list anytime.", icon: "🎭" },
-    { title: "Video Coach", text: "Open the companion <a href=\"video.html\">AI Behavioral Coach</a> page to practice in front of your camera — it coaches your body language, eye contact, and presence.", icon: "🎥" },
-    { title: "Track Your Progress", text: "Every answer is saved in your History with a Readiness Score, and you can print your history for review. You're all set — let's start practicing!", icon: "🚀" }
+    { title: "Welcome! 👋", text: "IMG Interview Prep helps International Medical Graduates shine in U.S. residency &amp; fellowship interviews — 100+ questions, AI feedback, and program-director insights.", icon: "🎓" },
+    { title: "1. Pick a question", text: "Choose your specialty or a category — Quick Practice, Behavioral &amp; STAR, Red Flag Questions, Clinical Scenarios — and drill exactly what you need.", icon: "📚" },
+    { title: "2. Answer out loud", text: "Tap the microphone and answer like it's the real interview. Your words are transcribed as you speak (typing works too). Aim for 1–2 minutes.", icon: "🎙️" },
+    { title: "3. Get AI feedback", text: "Instant scores for content, communication, structure and USA readiness, your strengths and gaps, and a model answer to make your own. No API key needed.", icon: "✨" },
+    { title: "More ways to practice", text: "PD Flashcards for quick daily drills, Practice Scenarios for tough behavioral prompts, and a Video Coach for body language and eye contact.", icon: "🃏" },
+    { title: "Free vs paid", text: "<table class='tier-table'><tr><th>Plan</th><th>Price</th><th>AI/day</th></tr><tr><td>Guest</td><td>Free</td><td>2</td></tr><tr><td>Free account</td><td>Free</td><td>5 + saved progress</td></tr><tr><td>Starter</td><td>$9.99/mo</td><td>30</td></tr><tr><td>Premium</td><td>$19.99/mo</td><td>150</td></tr></table>Create a free account in Settings to save your progress across devices.", icon: "⭐" },
+    { title: "Track your progress", text: "Earn XP, keep your daily streak 🔥, unlock badges 🏅 and level up from Rising Star to Interview Champion. Ready? Answer your first question now!", icon: "🚀" }
 ];
 
 let currentStep = 0;
@@ -2837,7 +3131,16 @@ function startOnboarding() {
     currentStep = 0;
     document.getElementById('onboarding').style.display = 'flex';
     renderStep();
+    var b = document.querySelector('#onboarding-content .btn');
+    if (b) b.focus();
 }
+document.addEventListener('keydown', function(e) {
+    var ov = document.getElementById('onboarding');
+    if (!ov || ov.style.display !== 'flex') return;
+    if (e.key === 'Escape') closeOnboarding();
+    if (e.key === 'ArrowRight' && currentStep < onboardingSteps.length - 1) nextStep();
+    if (e.key === 'ArrowLeft') prevStep();
+});
 
 function renderStep() {
     const step = onboardingSteps[currentStep];
@@ -2883,7 +3186,7 @@ function closeOnboarding() {
 }
 
 function displayOnboarding() {
-    document.getElementById('onboarding').style.display = 'true';
+    startOnboarding();
     localStorage.setItem('onboardingComplete', 'false');
 }
 
@@ -3183,6 +3486,8 @@ function markCardKnown() {
     if (!fcKnown.includes(fcIdx)) {
         fcKnown.push(fcIdx);
         localStorage.setItem('knownFlashcards', JSON.stringify(fcKnown));
+        (function(){ const g=gameState(); g.cards++; localStorage.setItem('imgPrepGamification', JSON.stringify(g)); })();
+        awardXP(5, 'Flashcard mastered');
     }
     nextCard();
 }
@@ -3261,7 +3566,7 @@ renderScenario();
 </script>
 
 <!-- ======== ONBOARDING MODAL ======== -->
-<div id="onboarding" class="onboarding-overlay">
+<div id="onboarding" class="onboarding-overlay" role="dialog" aria-modal="true" aria-label="Welcome tour">
     <div class="onboarding-card" id="onboarding-content"></div>
 </div>
 </body>
