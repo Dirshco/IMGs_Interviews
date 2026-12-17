@@ -933,6 +933,11 @@
                     <p>Once you are invited, they are looking for a reason to say yes — the pause, the gap, the stumble, your questions, and the moment worth retelling</p>
                     <button class="btn" onclick="showSubscreen('pdlisten')">Read the Lesson</button>
                 </div>
+                <div class="practice-card" style="border-left-color:#f59e0b;">
+                    <h3>🧭 More From a Program Director</h3>
+                    <p>Questions that reveal you, interview anxiety, memorable letters, how ranking really works, and claiming your accomplishments — adapted from Dr. Bravein Amalakuhan's posts</p>
+                    <button class="btn" onclick="showSubscreen('pdmore')">Read the Lesson</button>
+                </div>
             </div>
 
             <!-- ======== SPECIALTY SELECTION ======== -->
@@ -1410,6 +1415,30 @@
                 </div>
             </div>
 
+
+            <!-- ======== MORE FROM A PROGRAM DIRECTOR ======== -->
+            <div id="pdmore" class="screen">
+                <button class="back-btn" onclick="showScreen('practice')">← Back to Practice</button>
+                <h3 style="margin-bottom:8px; color:#1e293b;">🧭 More From a Program Director</h3>
+                <p style="color:#475569; font-size:15px; line-height:1.6;">Adapted, in our own words, from the public posts of Dr. Bravein Amalakuhan, FCCP, an Internal Medicine residency program director — practical advice on the parts of the application season candidates most often misunderstand.</p>
+
+                <div class="practice-card" style="border-left-color:#0ea5e9;"><h3>❓ The Questions You Ask Reveal You</h3><p>The end of the interview is not a formality — it may be the most revealing part. Ask something only this program could answer, build on the homework you did, ask about the people and not just the curriculum, ask what you genuinely need to know, and ask at least one question whose answer could actually change your rank list.</p><p><strong style="color:#0ea5e9;">A specific question proves you did the work and picture yourself here.</strong></p></div>
+<div class="practice-card" style="border-left-color:#8b5cf6;"><h3>🧠 Why Interviews Feel Worse Than They Are</h3><p>Three mental traps inflate anxiety: the spotlight effect (we overestimate how much others notice us), the illusion of transparency (we think our nerves are obvious — they usually are not), and the working-memory tax of monitoring yourself while answering. The fixes: rehearse your stories until they are automatic rather than memorized word-for-word, and turn your attention outward, toward the interviewer and the conversation.</p><p><strong style="color:#8b5cf6;">You look calmer than you feel. Spend attention on them, not on yourself.</strong></p></div>
+<div class="practice-card" style="border-left-color:#10b981;"><h3>✉️ Letters Writers Actually Remember</h3><p>Strong letters come from memorable working relationships. Close the loop on tasks and patients you shared, come back after the interesting part is over, ask questions that show you did the reading, let a mentor see you be wrong — and see you correct it the next day. Later, remind them of specific moments; you are returning a memory, not requesting a favor from scratch.</p><p><strong style="color:#10b981;">A letter is only as strong as the moments the writer can recall.</strong></p></div>
+<div class="practice-card" style="border-left-color:#f59e0b;"><h3>📊 What the NRMP PD Survey Says</h3><p>Scores and specialty letters largely decide who gets interviewed — Step 2 CK is the most-used factor for invitations, cited by about 89% of PDs, with specialty letters close behind. But ranking runs on the room: interpersonal skills and interview interactions top the list, and resident feedback matters enormously. Hallway conversations count.</p><p><strong style="color:#f59e0b;">Your file earns the interview; your presence earns the rank.</strong></p></div>
+<div class="practice-card" style="border-left-color:#ec4899;"><h3>🏁 How Ranking Really Works</h3><p>Personal statements get roughly a 90-second scan for self-awareness, understanding of the specialty, and a convincing why. Letters persuade through the writer's specific knowledge of you, not their title. And the interview itself is a short audition for a three-year working relationship — show you researched this program, not just residency in general.</p><p><strong style="color:#ec4899;">Thirty minutes to audition for three years — be someone they want on the team.</strong></p></div>
+<div class="practice-card" style="border-left-color:#06b6d4;"><h3>🟢 Green Flags in Your File</h3><p>Faculty look for the ACGME competencies made visible: medical knowledge and patient care (the case that kept you up at night, reasoning through uncertainty), communication, professionalism, and practice-based learning. Also: over 94% of PDs use the Most Meaningful Experiences section when deciding interviews — write it like it matters, because it does.</p><p><strong style="color:#06b6d4;">Make the competencies visible, not just claimed.</strong></p></div>
+<div class="practice-card" style="border-left-color:#6366f1;"><h3>🎭 Imposter Syndrome and Underselling</h3><p>Some of the strongest applicants are the ones who undersell themselves most. A program director cannot advocate in the rank meeting for an accomplishment you refuse to claim. State what you did, plainly and with numbers — that is not arrogance, it is evidence.</p><p><strong style="color:#6366f1;">Claim it clearly, or nobody can fight for it.</strong></p></div>
+<div class="practice-card" style="border-left-color:#ef4444;"><h3>🗺️ Building Your Program List</h3><p>Applying to ever more programs is usually a symptom, not a strategy — an application nobody opens is not really an application, and returns flatten quickly. Build your list around your actual constraints: geography, visa, scores, specialty fit, and the real cost in time and energy, not just the fee.</p><p><strong style="color:#ef4444;">A focused list you can work properly beats volume.</strong></p></div>
+
+                <div class="practice-card" style="border-left-color:#f59e0b; background:linear-gradient(135deg,#fffbeb,#fdf2f8);">
+                    <h3>🎯 Put It Into Practice</h3>
+                    <p>Prepare two program-specific questions, rehearse your stories until they flow without a script, and claim your accomplishments with numbers. Source inspiration: Dr. Bravein Amalakuhan, FCCP — follow his posts for more program-director perspective.</p>
+                    <button class="btn" onclick="startSession('behavioral')">Practice It Out Loud 🎙️</button>
+                    <button class="btn btn-secondary" onclick="showSubscreen('flashcards')">Review the Flashcards 🃏</button>
+                </div>
+            </div>
+
             <!-- ======== SETTINGS ======== -->
             <div id="settings" class="screen">
                 <h3 style="margin-bottom:18px; color:#1e293b;">⚙️ Settings</h3>
@@ -1628,7 +1657,10 @@ const QDB = {
         {q:"Describe a hard conversation you had with a peer or team member.",type:"Behavioral",hint:"Correcting a peer, settling conflict, or owning a mistake. Show you addressed it directly and respectfully, protected the relationship and the patient, and what you learned." },
         {q:"Tell me about a patient who changed how you practice medicine.",type:"Behavioral",hint:"This is your moment worth retelling \u2014 the story your advocate repeats in the rank meeting. Keep it small, specific, and human: what happened, what you did, what it changed in you." },
         {q:"What questions do you have for us about our program?",type:"Behavioral",hint:"Your questions reveal whether you picture yourself here. Ask something specific about residents, the patient population, or the city \u2014 genuine curiosity is the easiest yes a PD can give." },
-        {q:"Tell me about a setback in your training and what it taught you.",type:"Behavioral",hint:"Your gap or failed attempt was seen before you were invited \u2014 if it were disqualifying you would not be here. Own it briefly, show what changed, and finish forward-looking." }
+        {q:"Tell me about a setback in your training and what it taught you.",type:"Behavioral",hint:"Your gap or failed attempt was seen before you were invited \u2014 if it were disqualifying you would not be here. Own it briefly, show what changed, and finish forward-looking." },
+        {q:"Tell me about a case that kept you up at night. How did you reason through the uncertainty?",type:"Behavioral",hint:"A green-flag answer: medical knowledge and patient care made visible. Show your reasoning, what you checked, who you asked, and what you learned \u2014 uncertainty handled safely impresses PDs." },
+        {q:"Tell me about a time you were wrong about a patient or a decision. What did you do next?",type:"Behavioral",hint:"Mentors and PDs remember this: own it plainly, correct it visibly (ideally by the next day), and show the system you built so it does not recur. Insight beats perfection." },
+        {q:"What is your most meaningful experience, and why did you choose it?",type:"Behavioral",hint:"Over 94% of PDs use Most Meaningful Experiences for interview decisions. Connect the experience to your specialty choice and the physician you are becoming \u2014 specific and human, not a CV recap." }
     ],
     clinical: [
         {q:"A 65-year-old presents with chest pain. Walk me through your approach.",type:"Clinical",hint:"Systematic: history, risk factors, ECG first, troponins, differential (ACS, PE, dissection, etc). Show you can prioritise."},
@@ -3428,7 +3460,7 @@ function toggleHistory(idx) {
 // Data ported from Interview_tips_app-v02.html; rendering rewritten in v11 style.
 // localStorage keys kept identical to v02 ('knownFlashcards', 'bookmarkedScenarios')
 // so existing users keep their progress.
-const fcCategories = ["First Impressions", "Common Questions", "Behavioral & STAR", "Red Flags & Gaps", "About the Program", "Virtual Interview", "Professionalism & Etiquette", "After the Interview", "Leadership & Rank Meeting", "What PDs Listen For"];
+const fcCategories = ["First Impressions", "Common Questions", "Behavioral & STAR", "Red Flags & Gaps", "About the Program", "Virtual Interview", "Professionalism & Etiquette", "After the Interview", "Leadership & Rank Meeting", "What PDs Listen For", "PD Advice: Dr. Amalakuhan"];
 const fcDeck = [
     {q:"What do PDs value most after the interview invite?", a:"Presence, teamwork, and whether they can work with you at 3am.", cat:"First Impressions"},
     {q:"How long does a PD spend on your personal statement?", a:"About 90 seconds. Be authentic.", cat:"First Impressions"},
@@ -3493,6 +3525,15 @@ const fcDeck = [
     {q:"What do your questions to the program reveal?", a:"Whether you can picture yourself there. Specific questions about residents, patients, or the city signal genuine curiosity and fit \u2014 and curiosity is the easiest yes a PD can give.", cat:"What PDs Listen For"},
     {q:"What is 'the moment worth retelling'?", a:"One small, vivid moment \u2014 a patient, a decision, your real reason for the field \u2014 that your advocate can repeat in the rank meeting. Vague praise evaporates; a specific moment survives and gets fought for.", cat:"What PDs Listen For"},
     {q:"What actually wins PDs over on interview day?", a:"Small, specific, human things. Most feared flaws are forgiven in the first five minutes. You do not need perfection \u2014 you need to give someone a reason to fight for you.", cat:"What PDs Listen For"},
+    {q:"What makes a great question to ask at the end of an interview?", a:"One only that program could answer. Build on your homework, ask about people not just curriculum, ask what you truly need, and include a question whose answer could change your rank list. Adapted from Dr. Bravein Amalakuhan's posts.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"Why do you feel more nervous than you look?", a:"The spotlight effect and illusion of transparency: we overestimate how much others notice us and assume our nerves are obvious. They usually are not \u2014 you look calmer than you feel.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"How do you beat the working-memory tax in interviews?", a:"Rehearse stories until they are automatic, not memorized word-for-word, so your mind is free to listen. Then turn attention outward \u2014 self-monitoring is what drains you.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"How do you earn a memorable letter of recommendation?", a:"Close the loop, return after the interesting part, ask questions showing you did the reading, and let the mentor see you be wrong and correct it next day. Later, remind them of specific moments.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"What gets you the interview vs what gets you ranked?", a:"Per the NRMP PD Survey: Step 2 CK (about 89% of PDs) and specialty letters drive interview invitations; ranking runs on the room \u2014 interpersonal skills, interview interactions, and resident feedback. Hallway conversations matter.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"How long does a PD spend on your personal statement, and for what?", a:"About 90 seconds, scanning for self-awareness, real understanding of the specialty, and a convincing why. Write for that scan: clear opening, specific evidence, no filler.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"What green flags do faculty look for in a file?", a:"ACGME competencies made visible: the case that kept you up, reasoning through uncertainty, communication, professionalism, practice-based learning. And write Most Meaningful Experiences well \u2014 over 94% of PDs use it for interview decisions.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"Why is underselling yourself dangerous?", a:"Strong applicants often undersell most, but a PD cannot advocate for an accomplishment you refuse to claim. State what you did plainly, with numbers \u2014 evidence, not arrogance.", cat:"PD Advice: Dr. Amalakuhan"},
+    {q:"Should you just apply to more programs?", a:"Volume is a symptom, not a strategy: an unopened application is not an application and returns flatten. Build the list on your real constraints \u2014 geography, visa, fit, and true cost in time and energy.", cat:"PD Advice: Dr. Amalakuhan"},
 ];
 let fcIdx = 0;
 let fcKnown = [];
